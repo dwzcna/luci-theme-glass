@@ -91,6 +91,19 @@
     overflow-x: auto;
   }
 
+  /* Keep the password input and its reveal (∗) button on one row */
+  .cbi-value-field .control-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .cbi-value-field .control-group > input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .cbi-value-field .control-group > .cbi-button {
+    flex: none;
+  }
   .table:has(.cbi-progressbar) {
     display: table;
   }
