@@ -20,6 +20,8 @@ var callDeviceStatus = rpc.declare({
 	params: ['name']
 });
 
+var historyWindow = 5 * 60;
+
 return baseclass.extend({
 	prevStats: null,
 	prevTime: null,
@@ -56,6 +58,7 @@ return baseclass.extend({
 	createIndicator: function(name, title) {
 		var el = document.createElement('span');
 		el.setAttribute('data-indicator', name);
+		el.setAttribute('aria-hidden', 'true');
 		el.title = title;
 		el.appendChild(this.makeIcon(name));
 		var val = document.createElement('span');
@@ -83,15 +86,39 @@ return baseclass.extend({
 		this.container.appendChild(this.cpuEl);
 		this.container.appendChild(this.ramEl);
 		this.container.appendChild(this.uptimeEl);
+		this.trafficHistory = [];
+		this.container.addEventListener('click', L.bind(this.openPanel, this));
 
 		this.fetchAndUpdate();
 		setInterval(L.bind(this.fetchAndUpdate, this), 5000);
 	},
 
+	openPanel: function() {
+		var self = this;
+		if (this.panel) {
+			this.panel.open();
+			return;
+		}
+		if (this.panelLoading) return;
+
+		this.panelLoading = true;
+		this.container.setAttribute('aria-busy', 'true');
+		L.require('status-panel-glass').then(function(Panel) {
+			Panel.setup(self);
+			self.panel = Panel;
+			self.panel.open();
+		}).catch(function() {
+			L.ui.addNotification(null, E('p', [ _('Could not open the system status panel.') ]), 'error');
+		}).finally(function() {
+			self.panelLoading = false;
+			self.container.removeAttribute('aria-busy');
+		});
+	},
+
 	fetchAndUpdate: function() {
 		var self = this;
 
-		L.resolveDefault(callSystemInfo(), {}).then(function(info) {
+		L.resolveDefault(callSystemInfo(), null).then(function(info) {
 			self.updateSystem(info);
 		});
 
@@ -136,7 +163,10 @@ return baseclass.extend({
 	resolvePhysicalDevice: function(devName, exact) {
 		var self = this;
 		L.resolveDefault(callDeviceStatus(devName), {}).then(function(dev) {
-			if (!dev) return;
+			if (!dev) {
+				self.netChecked = false;
+				return;
+			}
 			var members = dev['bridge-members'];
 			if (exact) {
 				if (dev.statistics) self.netDevice = devName;
@@ -147,7 +177,10 @@ return baseclass.extend({
 			} else if (dev.statistics) {
 				self.netDevice = devName;
 			}
-			if (!self.netDevice) return;
+			if (!self.netDevice) {
+				self.netChecked = false;
+				return;
+			}
 
 			/* Query physical port for link speed and DSA info */
 			L.resolveDefault(callDeviceStatus(self.netDevice), {}).then(function(phys) {
@@ -163,19 +196,33 @@ return baseclass.extend({
 				}
 				self.netEl = self.createIndicator('net', 'Throughput');
 				self.container.insertBefore(self.netEl, self.uptimeEl);
+				try {
+					var cached = JSON.parse(sessionStorage.getItem('glass-status-history-' + self.netDevice));
+					if (Array.isArray(cached))
+						self.trafficHistory = cached.filter(function(sample) {
+							return Array.isArray(sample) && sample.length === 3 &&
+								sample.every(Number.isFinite) && sample[0] <= Date.now() / 1000;
+						}).slice(-60);
+				} catch (e) {}
 				self.pollNetwork();
 			});
 		});
 	},
 
 	pollNetwork: function() {
+		if (this.networkPolling || !this.netEl) return;
+		this.networkPolling = true;
 		var self = this;
 		L.resolveDefault(callDeviceStatus(this.netDevice), {}).then(function(dev) {
 			self.updateNetwork(dev);
+		}).finally(function() {
+			self.networkPolling = false;
 		});
 	},
 
 	updateSystem: function(info) {
+		this.systemInfo = info;
+		if (this.panel) this.panel.updateSystem();
 		if (!info) return;
 
 		if (info.load) {
@@ -197,7 +244,7 @@ return baseclass.extend({
 
 		if (info.memory) {
 			var total = info.memory.total;
-			var avail = info.memory.available || info.memory.free;
+			var avail = info.memory.available ?? info.memory.free;
 			var used = total - avail;
 			var pct = (used / total * 100).toFixed(0);
 			this.ramEl.querySelector('.indicator-value').textContent = pct + '%';
@@ -216,19 +263,26 @@ return baseclass.extend({
 	},
 
 	updateNetwork: function(dev) {
-		if (!dev || !dev.statistics || !this.netEl) return;
+		if (!dev || !dev.statistics || !this.netEl) {
+			if (this.panel) this.panel.updateTraffic();
+			return;
+		}
 
 		var now = Date.now() / 1000;
-		var rx = dev.statistics.rx_bytes || 0;
-		var tx = dev.statistics.tx_bytes || 0;
+		var rx = dev.statistics.rx_bytes;
+		var tx = dev.statistics.tx_bytes;
+		if (!Number.isFinite(rx) || !Number.isFinite(tx)) return;
 
 		if (this.prevStats && this.prevTime) {
 			var dt = now - this.prevTime;
-			if (dt > 0) {
+			if (dt > 0 && dt <= 15 && rx >= this.prevStats.rx && tx >= this.prevStats.tx) {
 				var rxSpeed = (rx - this.prevStats.rx) / dt;
 				var txSpeed = (tx - this.prevStats.tx) / dt;
-				if (rxSpeed < 0) rxSpeed = 0;
-				if (txSpeed < 0) txSpeed = 0;
+				this.trafficHistory.push([now, rxSpeed, txSpeed]);
+				this.trafficHistory = this.getTrafficHistory().slice(-60);
+				try {
+					sessionStorage.setItem('glass-status-history-' + this.netDevice, JSON.stringify(this.trafficHistory));
+				} catch (e) {}
 				var netText = '\u2193' + this.formatSpeed(rxSpeed) + ' \u2191' + this.formatSpeed(txSpeed);
 				this.netEl.querySelector('.indicator-value').textContent = netText;
 				try { sessionStorage.setItem('glass-status-net', netText); } catch(e) {}
@@ -245,6 +299,12 @@ return baseclass.extend({
 
 		this.prevStats = { rx: rx, tx: tx };
 		this.prevTime = now;
+		if (this.panel) this.panel.updateTraffic();
+	},
+
+	getTrafficHistory: function() {
+		var cutoff = Date.now() / 1000 - historyWindow;
+		return this.trafficHistory.filter(function(sample) { return sample[0] >= cutoff; });
 	},
 
 	formatUptime: function(s) {

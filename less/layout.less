@@ -411,6 +411,13 @@
   gap: var(--space-sm);
   padding: 4px var(--space-md);
   .header-glass-pill();
+  flex-shrink: 0;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background-color: rgba(var(--color-primary-rgb), 0.10);
+  }
 
   &:empty {
     display: none;
@@ -424,7 +431,7 @@
     font-weight: var(--font-weight-medium);
     color: var(--color-text-secondary);
     white-space: nowrap;
-    cursor: default;
+    cursor: inherit;
     transition: color 0.3s ease;
 
     .indicator-icon {

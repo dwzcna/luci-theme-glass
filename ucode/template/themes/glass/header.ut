@@ -198,7 +198,9 @@
   </nav>
   <div id="header-tabs"></div>
 
-  <div id="status-indicators" data-device="{{ entityencode(glass_status_device, true) }}"></div>
+  <button id="status-indicators" type="button" aria-label="{{ _('System status') }}"
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="glass-status-panel"
+    data-device="{{ entityencode(glass_status_device, true) }}"></button>
 
   <div class="header-actions" id="indicators">
     <button class="theme-toggle" id="theme-toggle" type="button" title="Theme: Auto" aria-label="Theme: Auto">

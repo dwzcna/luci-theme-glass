@@ -1,0 +1,190 @@
+#glass-status-panel {
+  .glass-frosted();
+  position: fixed;
+  inset: calc(44px + var(--sidebar-gap) * 2) var(--sidebar-gap) auto;
+  width: min(42rem, calc(100% - var(--sidebar-gap) * 2));
+  max-width: none;
+  max-height: calc(100dvh - 44px - var(--sidebar-gap) * 3);
+  margin: 0 auto;
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  color: var(--color-text);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color-scheme: inherit;
+  --status-down: var(--color-primary-hover);
+  --status-up: #af52de;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.20);
+  }
+
+  h2, h3, p, ul {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  h2 {
+    font-size: var(--font-size-xl);
+    line-height: 1.2;
+  }
+
+  h3 {
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .glass-status-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .glass-status-close {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-secondary);
+    color: inherit;
+    font-size: var(--font-size-xl);
+    cursor: pointer;
+  }
+
+  .glass-status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .glass-status-card {
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
+    padding: var(--space-md);
+    overflow-wrap: anywhere;
+  }
+
+  .glass-status-wide {
+    grid-column: 1 / -1;
+  }
+
+  .glass-status-muted,
+  small {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  .glass-status-value {
+    display: block;
+    font-size: var(--font-size-2xl);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  progress {
+    display: block;
+    width: 100%;
+    height: 0.45rem;
+    margin-top: var(--space-sm);
+    accent-color: var(--color-primary);
+  }
+
+  progress[hidden] {
+    display: none;
+  }
+
+  .glass-status-rates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .glass-status-down {
+    color: var(--status-down);
+  }
+
+  .glass-status-up {
+    color: var(--status-up);
+  }
+
+  .glass-status-graph {
+    display: block;
+    width: 100%;
+    height: 5rem;
+    margin: var(--space-xs) 0;
+
+    path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .glass-status-gridline {
+      color: var(--color-separator);
+      stroke-width: 1;
+    }
+  }
+
+  .glass-status-radio {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+  }
+
+  .glass-status-dot {
+    flex: 0 0 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-text-tertiary);
+
+    &.is-up {
+      background: var(--color-success);
+    }
+  }
+
+  .glass-status-addresses + .glass-status-addresses,
+  .glass-status-radio + .glass-status-radio {
+    margin-top: var(--space-sm);
+  }
+
+  .glass-status-addresses small {
+    margin-inline-start: var(--space-sm);
+  }
+
+  .glass-status-station {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0;
+
+    + .glass-status-station {
+      border-top: 1px solid var(--color-separator);
+    }
+  }
+
+  .glass-status-feedback:not(:empty) {
+    margin-top: var(--space-sm);
+    color: var(--color-text-secondary);
+  }
+}
+
+@media (max-width: 440px) {
+  #glass-status-panel .glass-status-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

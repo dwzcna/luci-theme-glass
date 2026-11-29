@@ -349,3 +349,100 @@ msgstr ""
 #: htdocs/luci-static/resources/view/system/glass.js
 msgid "Expecting a network device name"
 msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:64
+#: htdocs/luci-static/resources/status-panel-glass.js:86
+msgid "Available memory"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:329
+msgid "Could not disconnect %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-glass.js:111
+msgid "Could not open the system status panel."
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:317
+msgid "Disconnect wireless station %s?"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:327
+msgid "Disconnected %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:322
+msgid "Disconnecting %s…"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:185
+msgid "Last 5 minutes"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:76
+msgid "Live router overview"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:133
+msgid "Load average unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:132
+msgid "Load average: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:65
+#: htdocs/luci-static/resources/status-panel-glass.js:66
+#: htdocs/luci-static/resources/status-panel-glass.js:67
+msgid "Loading…"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:147
+msgid "Memory information unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:211
+msgid "Network information unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:238
+msgid "No address"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:307
+msgid "No associated stations"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:275
+msgid "No wireless radios"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:306
+msgid "Some station information is unavailable"
+msgstr ""
+
+#: ucode/template/themes/glass/header.ut:201
+#: htdocs/luci-static/resources/status-panel-glass.js:75
+msgid "System status"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:87
+msgid "WAN IP addresses"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:81
+msgid "WAN throughput"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:186
+msgid "WAN traffic data unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:88
+msgid "Wi-Fi status"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js:214
+#: htdocs/luci-static/resources/status-panel-glass.js:215
+msgid "Wireless information unavailable"
+msgstr ""

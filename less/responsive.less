@@ -40,10 +40,33 @@
   }
 }
 
-/* Hide status indicators on small screens */
+/* Keep the status panel accessible without crowding the mobile header. */
 @media (max-width: 768px) {
   #status-indicators {
-    display: none !important;
+    margin: 0 0 0 auto;
+    padding: 0 var(--space-md);
+
+    [data-indicator]:not([data-indicator="cpu"]),
+    .indicator-value {
+      display: none;
+    }
+  }
+
+  #header-nav {
+    min-width: 0;
+  }
+
+  .header-title {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 2.25rem;
+    padding-block: 0;
+  }
+
+  #status-indicators:not(:empty) + .header-actions {
+    margin-left: 0;
   }
 }
 

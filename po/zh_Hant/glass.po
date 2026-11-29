@@ -260,3 +260,100 @@ msgstr "請先啟用壁紙功能。"
 
 msgid "OK"
 msgstr "確定"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:64
+#: htdocs/luci-static/resources/status-panel-glass.js:86
+msgid "Available memory"
+msgstr "可用記憶體"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:329
+msgid "Could not disconnect %s"
+msgstr "無法中斷 %s"
+
+#: htdocs/luci-static/resources/status-glass.js:111
+msgid "Could not open the system status panel."
+msgstr "無法開啟系統狀態面板。"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:317
+msgid "Disconnect wireless station %s?"
+msgstr "中斷無線站點 %s 的連線？"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:327
+msgid "Disconnected %s"
+msgstr "已中斷 %s"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:322
+msgid "Disconnecting %s…"
+msgstr "正在中斷 %s…"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:185
+msgid "Last 5 minutes"
+msgstr "最近 5 分鐘"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:76
+msgid "Live router overview"
+msgstr "路由器即時概覽"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:133
+msgid "Load average unavailable"
+msgstr "無法取得平均負載"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:132
+msgid "Load average: %s"
+msgstr "平均負載：%s"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:65
+#: htdocs/luci-static/resources/status-panel-glass.js:66
+#: htdocs/luci-static/resources/status-panel-glass.js:67
+msgid "Loading…"
+msgstr "正在載入…"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:147
+msgid "Memory information unavailable"
+msgstr "無法取得記憶體資訊"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:211
+msgid "Network information unavailable"
+msgstr "無法取得網路資訊"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:238
+msgid "No address"
+msgstr "無位址"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:307
+msgid "No associated stations"
+msgstr "沒有已連線的站點"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:275
+msgid "No wireless radios"
+msgstr "未偵測到無線電裝置"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:306
+msgid "Some station information is unavailable"
+msgstr "無法取得部分已連線站點資訊"
+
+#: ucode/template/themes/glass/header.ut:201
+#: htdocs/luci-static/resources/status-panel-glass.js:75
+msgid "System status"
+msgstr "系統狀態"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:87
+msgid "WAN IP addresses"
+msgstr "WAN IP 位址"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:81
+msgid "WAN throughput"
+msgstr "WAN 即時速率"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:186
+msgid "WAN traffic data unavailable"
+msgstr "無法取得 WAN 流量資料"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:88
+msgid "Wi-Fi status"
+msgstr "Wi-Fi 狀態"
+
+#: htdocs/luci-static/resources/status-panel-glass.js:214
+#: htdocs/luci-static/resources/status-panel-glass.js:215
+msgid "Wireless information unavailable"
+msgstr "無法取得無線資訊"
