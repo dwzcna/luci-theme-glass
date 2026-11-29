@@ -2162,7 +2162,7 @@ body.modal-overlay-active #modal_overlay {
 /* ==========================================================================
    Page Fixes — LuCI-specific overrides and quirks
    ========================================================================== */
-.cbi-value[id$=".notes"] textarea {
+.cbi-value[data-name="notes"] textarea {
   max-width: 600px;
 }
 /* LuCI wraps everything in #maincontent */
