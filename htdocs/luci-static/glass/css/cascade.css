@@ -2098,6 +2098,13 @@ body.modal-overlay-active #modal_overlay {
     left: 0;
     max-width: calc(100vw - var(--sidebar-gap));
   }
+  /* Network → Interfaces: keep a bridge icon and its "( port icons )"
+     group on one line; narrower side padding leaves room for both */
+  .cbi-section-table .ifacebox-body {
+    white-space: nowrap;
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
   #content-wrap {
     margin-left: 0;
   }
