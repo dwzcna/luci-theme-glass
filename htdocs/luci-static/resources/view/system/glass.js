@@ -134,6 +134,13 @@ return view.extend({
 		o.default = '1';
 		o.rmempty = false;
 
+		o = s.option(form.Flag, 'status_panel', _('Status panel'),
+			_('Open the system status panel by clicking the header status bar.'));
+		o.default = '1';
+		o.rmempty = false;
+		o.depends('status_bar', '1');
+		o.retain = true;
+
 		o = s.option(form.Value, 'status_device', _('Throughput device'),
 			_('Network device the header throughput indicator monitors. Leave empty to detect the WAN device automatically. With PPPoE and hardware offloading, pick the physical WAN port (e.g. wan) instead of pppoe-wan.'));
 		o.placeholder = _('Auto-detect');

@@ -570,10 +570,12 @@ h4 {
   backdrop-filter: blur(12px) saturate(180%);
   -webkit-backdrop-filter: blur(12px) saturate(180%);
   flex-shrink: 0;
+}
+#status-indicators:is(button) {
   cursor: pointer;
 }
-#status-indicators:hover,
-#status-indicators[aria-expanded="true"] {
+#status-indicators:is(button):hover,
+#status-indicators:is(button)[aria-expanded="true"] {
   background-color: rgba(var(--color-primary-rgb), 0.1);
 }
 #status-indicators:empty {
@@ -2119,12 +2121,15 @@ body.modal-overlay-active #modal_overlay {
 }
 /* Keep the status panel accessible without crowding the mobile header. */
 @media (max-width: 768px) {
-  #status-indicators {
+  div#status-indicators {
+    display: none;
+  }
+  button#status-indicators {
     margin: 0 0 0 auto;
     padding: 0 var(--space-md);
   }
-  #status-indicators [data-indicator]:not([data-indicator="cpu"]),
-  #status-indicators .indicator-value {
+  button#status-indicators [data-indicator]:not([data-indicator="cpu"]),
+  button#status-indicators .indicator-value {
     display: none;
   }
   #header-nav {
@@ -2138,7 +2143,7 @@ body.modal-overlay-active #modal_overlay {
     line-height: 2.25rem;
     padding-block: 0;
   }
-  #status-indicators:not(:empty) + .header-actions {
+  button#status-indicators:not(:empty) + .header-actions {
     margin-left: 0;
   }
 }

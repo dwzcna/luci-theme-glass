@@ -111,6 +111,14 @@ msgstr ""
 msgid "Header status bar"
 msgstr ""
 
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Status panel"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Open the system status panel by clicking the header status bar."
+msgstr ""
+
 #: ucode/template/themes/glass/sysauth.ut:111
 msgid "Invalid username and/or password! Please try again."
 msgstr ""

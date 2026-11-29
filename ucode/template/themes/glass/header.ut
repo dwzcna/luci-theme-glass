@@ -25,6 +25,7 @@
   let glass_font_size = '14';
   let glass_menu_accordion = '0';
   let glass_status_device = '';
+  let glass_status_panel = '1';
   let glass_bg_blur = 0;
 
   let cfg = cursor();
@@ -39,6 +40,7 @@
     glass_font_size         = cfg.get_first('glass', 'global', 'font_size')         ?? glass_font_size;
     glass_menu_accordion    = cfg.get_first('glass', 'global', 'menu_accordion')    ?? glass_menu_accordion;
     glass_status_device     = cfg.get_first('glass', 'global', 'status_device')     ?? glass_status_device;
+    glass_status_panel      = cfg.get_first('glass', 'global', 'status_panel')      ?? glass_status_panel;
     glass_bg_blur           = int(cfg.get_first('glass', 'global', 'bg_blur')       ?? glass_bg_blur);
   }
 
@@ -198,9 +200,13 @@
   </nav>
   <div id="header-tabs"></div>
 
+{% if (glass_status_panel == '1'): %}
   <button id="status-indicators" type="button" aria-label="{{ _('System status') }}"
     aria-haspopup="dialog" aria-expanded="false" aria-controls="glass-status-panel"
     data-device="{{ entityencode(glass_status_device, true) }}"></button>
+{% else %}
+  <div id="status-indicators" data-device="{{ entityencode(glass_status_device, true) }}"></div>
+{% endif %}
 
   <div class="header-actions" id="indicators">
     <button class="theme-toggle" id="theme-toggle" type="button" title="Theme: Auto" aria-label="Theme: Auto">

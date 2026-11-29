@@ -42,7 +42,11 @@
 
 /* Keep the status panel accessible without crowding the mobile header. */
 @media (max-width: 768px) {
-  #status-indicators {
+  div#status-indicators {
+    display: none;
+  }
+
+  button#status-indicators {
     margin: 0 0 0 auto;
     padding: 0 var(--space-md);
 
@@ -65,7 +69,7 @@
     padding-block: 0;
   }
 
-  #status-indicators:not(:empty) + .header-actions {
+  button#status-indicators:not(:empty) + .header-actions {
     margin-left: 0;
   }
 }

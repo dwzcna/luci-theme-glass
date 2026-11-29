@@ -114,6 +114,14 @@ msgstr "授予 luci-theme-glass 访问权限"
 msgid "Header status bar"
 msgstr "顶栏状态条"
 
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Status panel"
+msgstr "状态面板"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Open the system status panel by clicking the header status bar."
+msgstr "点击顶栏状态条打开系统状态面板。"
+
 #: ucode/template/themes/glass/sysauth.ut:111
 msgid "Invalid username and/or password! Please try again."
 msgstr "用户名或密码错误，请重试。"

@@ -412,11 +412,14 @@
   padding: 4px var(--space-md);
   .header-glass-pill();
   flex-shrink: 0;
-  cursor: pointer;
 
-  &:hover,
-  &[aria-expanded="true"] {
-    background-color: rgba(var(--color-primary-rgb), 0.10);
+  &:is(button) {
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded="true"] {
+      background-color: rgba(var(--color-primary-rgb), 0.10);
+    }
   }
 
   &:empty {

@@ -58,7 +58,7 @@ return baseclass.extend({
 	createIndicator: function(name, title) {
 		var el = document.createElement('span');
 		el.setAttribute('data-indicator', name);
-		el.setAttribute('aria-hidden', 'true');
+		if (this.trafficHistory) el.setAttribute('aria-hidden', 'true');
 		el.title = title;
 		el.appendChild(this.makeIcon(name));
 		var val = document.createElement('span');
@@ -79,6 +79,11 @@ return baseclass.extend({
 		this.container = document.getElementById('status-indicators');
 		if (!this.container) return;
 
+		if (this.container.matches('button')) {
+			this.trafficHistory = [];
+			this.container.addEventListener('click', L.bind(this.openPanel, this));
+		}
+
 		this.cpuEl = this.createIndicator('cpu', 'CPU Load');
 		this.ramEl = this.createIndicator('ram', 'Memory Usage');
 		this.uptimeEl = this.createIndicator('uptime', 'Uptime');
@@ -86,9 +91,6 @@ return baseclass.extend({
 		this.container.appendChild(this.cpuEl);
 		this.container.appendChild(this.ramEl);
 		this.container.appendChild(this.uptimeEl);
-		this.trafficHistory = [];
-		this.container.addEventListener('click', L.bind(this.openPanel, this));
-
 		this.fetchAndUpdate();
 		setInterval(L.bind(this.fetchAndUpdate, this), 5000);
 	},
@@ -196,14 +198,16 @@ return baseclass.extend({
 				}
 				self.netEl = self.createIndicator('net', 'Throughput');
 				self.container.insertBefore(self.netEl, self.uptimeEl);
-				try {
-					var cached = JSON.parse(sessionStorage.getItem('glass-status-history-' + self.netDevice));
-					if (Array.isArray(cached))
-						self.trafficHistory = cached.filter(function(sample) {
-							return Array.isArray(sample) && sample.length === 3 &&
-								sample.every(Number.isFinite) && sample[0] <= Date.now() / 1000;
-						}).slice(-60);
-				} catch (e) {}
+				if (self.trafficHistory) {
+					try {
+						var cached = JSON.parse(sessionStorage.getItem('glass-status-history-' + self.netDevice));
+						if (Array.isArray(cached))
+							self.trafficHistory = cached.filter(function(sample) {
+								return Array.isArray(sample) && sample.length === 3 &&
+									sample.every(Number.isFinite) && sample[0] <= Date.now() / 1000;
+							}).slice(-60);
+					} catch (e) {}
+				}
 				self.pollNetwork();
 			});
 		});
@@ -278,11 +282,13 @@ return baseclass.extend({
 			if (dt > 0 && dt <= 15 && rx >= this.prevStats.rx && tx >= this.prevStats.tx) {
 				var rxSpeed = (rx - this.prevStats.rx) / dt;
 				var txSpeed = (tx - this.prevStats.tx) / dt;
-				this.trafficHistory.push([now, rxSpeed, txSpeed]);
-				this.trafficHistory = this.getTrafficHistory().slice(-60);
-				try {
-					sessionStorage.setItem('glass-status-history-' + this.netDevice, JSON.stringify(this.trafficHistory));
-				} catch (e) {}
+				if (this.trafficHistory) {
+					this.trafficHistory.push([now, rxSpeed, txSpeed]);
+					this.trafficHistory = this.getTrafficHistory().slice(-60);
+					try {
+						sessionStorage.setItem('glass-status-history-' + this.netDevice, JSON.stringify(this.trafficHistory));
+					} catch (e) {}
+				}
 				var netText = '\u2193' + this.formatSpeed(rxSpeed) + ' \u2191' + this.formatSpeed(txSpeed);
 				this.netEl.querySelector('.indicator-value').textContent = netText;
 				try { sessionStorage.setItem('glass-status-net', netText); } catch(e) {}
