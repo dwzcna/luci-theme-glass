@@ -1099,7 +1099,7 @@ textarea:disabled {
   cursor: not-allowed;
 }
 textarea {
-  max-width: 600px;
+  max-width: 100%;
   min-height: 80px;
   resize: vertical;
 }
@@ -2162,6 +2162,9 @@ body.modal-overlay-active #modal_overlay {
 /* ==========================================================================
    Page Fixes — LuCI-specific overrides and quirks
    ========================================================================== */
+.cbi-value[id$=".notes"] textarea {
+  max-width: 600px;
+}
 /* LuCI wraps everything in #maincontent */
 #maincontent {
   padding: 0;
