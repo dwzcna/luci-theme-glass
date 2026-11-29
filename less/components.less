@@ -468,9 +468,10 @@ table.cbi-section-table {
       border-bottom: none;
     }
 
-    /* Action button cells — right-aligned, equal-width buttons */
-    td:last-child:has(.cbi-button),
-    .td:last-child:has(.cbi-button) {
+    /* Action button cells — right-aligned, equal-width buttons.
+       Cells that also hold form fields (e.g. Diagnostics) are excluded. */
+    td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)),
+    .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) {
       text-align: right;
       white-space: nowrap;
 

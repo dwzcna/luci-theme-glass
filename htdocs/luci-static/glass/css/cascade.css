@@ -1312,25 +1312,25 @@ table.cbi-section-table tbody tr:last-child .td,
 table.cbi-section-table .tr:last-child .td {
   border-bottom: none;
 }
-.table tbody tr td:last-child:has(.cbi-button),
-table.cbi-section-table tbody tr td:last-child:has(.cbi-button),
-.table .tr td:last-child:has(.cbi-button),
-table.cbi-section-table .tr td:last-child:has(.cbi-button),
-.table tbody tr .td:last-child:has(.cbi-button),
-table.cbi-section-table tbody tr .td:last-child:has(.cbi-button),
-.table .tr .td:last-child:has(.cbi-button),
-table.cbi-section-table .tr .td:last-child:has(.cbi-button) {
+.table tbody tr td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)),
+table.cbi-section-table tbody tr td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)),
+.table .tr td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)),
+table.cbi-section-table .tr td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)),
+.table tbody tr .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)),
+table.cbi-section-table tbody tr .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)),
+.table .tr .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)),
+table.cbi-section-table .tr .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) {
   text-align: right;
   white-space: nowrap;
 }
-.table tbody tr td:last-child:has(.cbi-button) .cbi-button,
-table.cbi-section-table tbody tr td:last-child:has(.cbi-button) .cbi-button,
-.table .tr td:last-child:has(.cbi-button) .cbi-button,
-table.cbi-section-table .tr td:last-child:has(.cbi-button) .cbi-button,
-.table tbody tr .td:last-child:has(.cbi-button) .cbi-button,
-table.cbi-section-table tbody tr .td:last-child:has(.cbi-button) .cbi-button,
-.table .tr .td:last-child:has(.cbi-button) .cbi-button,
-table.cbi-section-table .tr .td:last-child:has(.cbi-button) .cbi-button {
+.table tbody tr td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) .cbi-button,
+table.cbi-section-table tbody tr td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) .cbi-button,
+.table .tr td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) .cbi-button,
+table.cbi-section-table .tr td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) .cbi-button,
+.table tbody tr .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) .cbi-button,
+table.cbi-section-table tbody tr .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) .cbi-button,
+.table .tr .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) .cbi-button,
+table.cbi-section-table .tr .td:last-child:has(.cbi-button):not(:has(input:not([type="hidden"]), select, textarea)) .cbi-button {
   min-width: 6rem;
   width: 6rem;
   text-align: center;
