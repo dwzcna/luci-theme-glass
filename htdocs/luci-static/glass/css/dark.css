@@ -337,3 +337,9 @@ div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox {
 ::selection {
   background: rgba(var(--color-primary-rgb), 0.35);
 }
+
+/* Opened dropdown list: near-opaque so field descriptions behind it don't
+   show through (backdrop blur doesn't apply inside the glass modal) */
+.cbi-dropdown[open] > ul.dropdown {
+  background: rgba(38, 38, 42, 0.97);
+}
