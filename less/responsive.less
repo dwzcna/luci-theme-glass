@@ -56,6 +56,9 @@
 
   .cbi-value {
     flex-direction: column;
+    /* Fields take the full card width instead of shrinking to their
+       content (a textarea would shrink to its 20 default cols) */
+    align-items: stretch;
   }
 
   .cbi-value-title {

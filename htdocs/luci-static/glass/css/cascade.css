@@ -1099,7 +1099,7 @@ textarea:disabled {
   cursor: not-allowed;
 }
 textarea {
-  max-width: 100%;
+  max-width: 600px;
   min-height: 80px;
   resize: vertical;
 }
@@ -2125,6 +2125,9 @@ body.modal-overlay-active #modal_overlay {
   }
   .cbi-value {
     flex-direction: column;
+    /* Fields take the full card width instead of shrinking to their
+       content (a textarea would shrink to its 20 default cols) */
+    align-items: stretch;
   }
   .cbi-value-title {
     flex: none;
