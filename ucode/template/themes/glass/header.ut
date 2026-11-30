@@ -26,6 +26,7 @@
   let glass_menu_accordion = '0';
   let glass_status_device = '';
   let glass_status_panel = '1';
+  let glass_status_memory_percent = '1';
   let glass_bg_blur = 0;
 
   let cfg = cursor();
@@ -40,6 +41,7 @@
     glass_font_size         = cfg.get_first('glass', 'global', 'font_size')         ?? glass_font_size;
     glass_menu_accordion    = cfg.get_first('glass', 'global', 'menu_accordion')    ?? glass_menu_accordion;
     glass_status_device     = cfg.get_first('glass', 'global', 'status_device')     ?? glass_status_device;
+    glass_status_memory_percent = cfg.get_first('glass', 'global', 'status_memory_percent') ?? glass_status_memory_percent;
     glass_status_panel      = cfg.get_first('glass', 'global', 'status_panel')      ?? glass_status_panel;
     glass_bg_blur           = int(cfg.get_first('glass', 'global', 'bg_blur')       ?? glass_bg_blur);
   }
@@ -51,6 +53,9 @@
   /* Linux netdev names only; anything else means auto-detect */
   if (!match(glass_status_device, /^[A-Za-z0-9_.:@-]{1,15}$/))
     glass_status_device = '';
+
+  if (!(glass_status_memory_percent in ['0', '1']))
+    glass_status_memory_percent = '1';
 
   if (type(glass_bg_blur) != 'int' || glass_bg_blur < 0 || glass_bg_blur > 50)
     glass_bg_blur = 0;
@@ -203,7 +208,8 @@
 {% if (glass_status_panel == '1'): %}
   <button id="status-indicators" type="button" aria-label="{{ _('System status') }}"
     aria-haspopup="dialog" aria-expanded="false" aria-controls="glass-status-panel"
-    data-device="{{ entityencode(glass_status_device, true) }}"></button>
+    data-device="{{ entityencode(glass_status_device, true) }}"
+    data-ram-percent="{{ glass_status_memory_percent }}"></button>
 {% else %}
   <div id="status-indicators" data-device="{{ entityencode(glass_status_device, true) }}"></div>
 {% endif %}

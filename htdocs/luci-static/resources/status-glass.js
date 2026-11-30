@@ -20,6 +20,12 @@ var callDeviceStatus = rpc.declare({
 	params: ['name']
 });
 
+var callCPUUsage = rpc.declare({
+	object: 'luci',
+	method: 'getCPUUsage',
+	expect: { cpuusage: '' }
+});
+
 var historyWindow = 5 * 60;
 
 return baseclass.extend({
@@ -85,6 +91,7 @@ return baseclass.extend({
 		}
 
 		this.cpuEl = this.createIndicator('cpu', 'CPU Load');
+		this.ramPercent = this.container.getAttribute('data-ram-percent') !== '0';
 		this.ramEl = this.createIndicator('ram', 'Memory Usage');
 		this.uptimeEl = this.createIndicator('uptime', 'Uptime');
 
@@ -230,30 +237,36 @@ return baseclass.extend({
 		if (!info) return;
 
 		if (info.load) {
+			var self = this;
 			var load1 = info.load[0] / 65536;
 			var load5 = (info.load[1] / 65536).toFixed(2);
 			var load15 = (info.load[2] / 65536).toFixed(2);
-			var pct = Math.min(load1 / this.numCores, 1) * 100;
-			var pctStr = pct.toFixed(0) + '%';
 
-			this.cpuEl.querySelector('.indicator-value').textContent = pctStr;
-			try { sessionStorage.setItem('glass-status-cpu', pctStr); } catch(e) {}
-			this.cpuEl.title = 'CPU: ' + pctStr + ' (load ' + load1.toFixed(2) +
-				' / ' + load5 + ' / ' + load15 + ' on ' + this.numCores +
-				(this.numCores === 1 ? ' core)' : ' cores)');
+			L.resolveDefault(callCPUUsage(), null).then(function(cpuusage) {
+				var m = (cpuusage || '').match(/(\d+)/);
+				if (!m)
+					return;
+				var pct = Math.min(100, Math.max(0, parseInt(m[1], 10)));
+				var pctStr = pct + '%';
 
-			var level = pct < 60 ? 'ok' : pct < 85 ? 'warn' : 'crit';
-			this.setLevel(this.cpuEl, level);
+				self.cpuEl.querySelector('.indicator-value').textContent = pctStr;
+				try { sessionStorage.setItem('glass-status-cpu', pctStr); } catch(e) {}
+				self.cpuEl.title = 'CPU: ' + pctStr + ' (load ' + load1.toFixed(2) +
+					' / ' + load5 + ' / ' + load15 + ' on ' + self.numCores +
+					(self.numCores === 1 ? ' core)' : ' cores)');
+
+				var level = pct < 60 ? 'ok' : pct < 85 ? 'warn' : 'crit';
+				self.setLevel(self.cpuEl, level);
+			});
 		}
 
-		if (info.memory) {
-			var total = info.memory.total;
-			var avail = info.memory.available ?? info.memory.free;
-			var used = total - avail;
-			var pct = (used / total * 100).toFixed(0);
-			this.ramEl.querySelector('.indicator-value').textContent = pct + '%';
-			try { sessionStorage.setItem('glass-status-ram', pct + '%'); } catch(e) {}
-			this.ramEl.title = 'RAM: ' + this.formatBytes(used) + ' / ' + this.formatBytes(total) + ' (' + pct + '% used)';
+		var memory = this.getMemoryUsage(info.memory);
+		if (memory) {
+			var pct = Math.round(memory.percent);
+			var text = this.ramPercent ? pct + '%' : this.formatMemoryPair(memory.used, memory.total);
+			this.ramEl.querySelector('.indicator-value').textContent = text;
+			try { sessionStorage.setItem('glass-status-ram', text); } catch(e) {}
+			this.ramEl.title = 'RAM: ' + this.formatBytes(memory.used) + ' / ' + this.formatBytes(memory.total) + ' (' + pct + '% used)';
 
 			var level = pct < 60 ? 'ok' : pct < 85 ? 'warn' : 'crit';
 			this.setLevel(this.ramEl, level);
@@ -332,6 +345,34 @@ return baseclass.extend({
 		return parts.join(', ') || '< 1 min';
 	},
 
+	getMemoryUsage: function(memory) {
+		if (!memory) return null;
+
+		var total = Number(memory.total);
+		if (!Number.isFinite(total) || total <= 0)
+			return null;
+
+		var used = null;
+		if (Number.isFinite(Number(memory.free)))
+			used = total - Number(memory.free);
+		else if (Number.isFinite(Number(memory.available)))
+			used = total - Number(memory.available);
+		if (used == null)
+			return null;
+
+		used = Math.min(total, Math.max(0, used));
+		return {
+			total: total,
+			used: used,
+			percent: used / total * 100
+		};
+	},
+
+	formatMemoryPair: function(used, total) {
+		var unit = total >= 1073741824 ? 1073741824 : total >= 1048576 ? 1048576 : 1024;
+		var suffix = unit === 1073741824 ? 'GB' : unit === 1048576 ? 'MB' : 'KB';
+		return (used / unit).toFixed(1) + '/' + (total / unit).toFixed(1) + ' ' + suffix;
+	},
 	formatBytes: function(bytes) {
 		if (bytes >= 1073741824)
 			return (bytes / 1073741824).toFixed(1) + ' GB';

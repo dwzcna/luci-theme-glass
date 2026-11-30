@@ -9,6 +9,7 @@
             },
             "ubus": {
                 "session": [ "access", "login" ],
+                "luci": [ "getCPUUsage" ],
                 "file": [ "read" ],
                 "network.interface": [ "dump" ],
                 "network.device": [ "status" ],

@@ -470,3 +470,17 @@ msgstr ""
 #: htdocs/luci-static/resources/status-panel-glass.js
 msgid "%d connected"
 msgstr ""
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Status Bar"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Show memory as percentage"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Display memory usage in the header as a percentage. Disable to show used and total memory instead."
+msgstr ""
+
+
