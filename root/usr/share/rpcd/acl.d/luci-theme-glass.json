@@ -10,7 +10,6 @@
             "ubus": {
                 "session": [ "access", "login" ],
                 "file": [ "read" ],
-                "luci": [ "getProcessList" ],
                 "network.interface": [ "dump" ],
                 "network.device": [ "status" ],
                 "glass": [ "wallpapers", "current", "getSource", "nextBatch" ]
@@ -19,11 +18,9 @@
         "write": {
             "uci": [ "glass" ],
             "file": {
-                "/bin/kill": [ "exec" ],
                 "/www/luci-static/glass/background/*": [ "write" ]
             },
             "ubus": {
-                "file": [ "exec" ],
                 "glass": [ "download", "remove", "setSource" ]
             }
         }
