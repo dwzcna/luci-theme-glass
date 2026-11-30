@@ -46,6 +46,14 @@
 
 /* ---- Dark-mode-specific overrides ---- */
 
+/* Keep small status readouts legible over bright wallpaper. */
+#glass-status-panel {
+  --color-text-secondary: #e1e1e6;
+  --status-down: #bfdeff;
+  --status-up: #efd3ff;
+  background-image: linear-gradient(145deg, rgba(8, 8, 12, 0.58), rgba(8, 8, 12, 0.64) 40%);
+}
+
 /* Inputs need darker backgrounds */
 .cbi-input-text,
 .cbi-input-password,
