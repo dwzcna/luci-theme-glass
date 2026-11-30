@@ -367,46 +367,6 @@ msgid "Wireless information unavailable"
 msgstr "無法取得無線資訊"
 
 #: htdocs/luci-static/resources/status-panel-glass.js
-msgid "Top 3 processes by CPU usage"
-msgstr "CPU 使用率前三的處理程序"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "PID %s · CPU %s%%"
-msgstr "PID %s · CPU %s%%"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "End"
-msgstr "結束"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "End process %s"
-msgstr "結束處理程序 %s"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "End process %s (%s)?"
-msgstr "結束處理程序 %s（%s）？"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "Ending process %s…"
-msgstr "正在結束處理程序 %s…"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "Termination signal sent to process %s"
-msgstr "已向處理程序 %s 傳送結束訊號"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "Could not end process %s"
-msgstr "無法結束處理程序 %s"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "No running processes"
-msgstr "沒有執行中的處理程序"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
-msgid "Process information unavailable"
-msgstr "無法取得處理程序資訊"
-
-#: htdocs/luci-static/resources/status-panel-glass.js
 msgid "Running"
 msgstr "運作中"
 

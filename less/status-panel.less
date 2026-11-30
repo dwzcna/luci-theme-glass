@@ -175,8 +175,7 @@
     margin-inline-start: var(--space-sm);
   }
 
-  .glass-status-station,
-  .glass-status-process {
+  .glass-status-station {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -185,14 +184,8 @@
     padding: var(--space-sm) 0;
   }
 
-  .glass-status-station + .glass-status-station,
-  .glass-status-process + .glass-status-process {
+  .glass-status-station + .glass-status-station {
     border-top: 1px solid var(--color-separator);
-  }
-
-  .glass-status-process > div {
-    flex: 1 1 15rem;
-    min-width: 0;
   }
 
   .glass-status-feedback:not(:empty) {
