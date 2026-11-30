@@ -318,3 +318,174 @@ msgstr "Interface réseau surveillée par l'indicateur de débit de l'en-tête. 
 #: htdocs/luci-static/resources/view/system/glass.js
 msgid "Expecting a network device name"
 msgstr "Nom d'interface réseau attendu"
+
+msgid "%d connected"
+msgstr "%d connectés"
+
+msgid "Abstract"
+msgstr "Abstrait"
+
+msgid "Abstract Dark"
+msgstr "Abstrait sombre"
+
+msgid "Abstract Light"
+msgstr "Abstrait clair"
+
+msgid "All"
+msgstr "Tout"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Available memory"
+msgstr "Mémoire disponible"
+
+msgid "Background removed. Refresh the page to see the changes."
+msgstr "Arrière-plan supprimé. Rechargez la page pour voir les changements."
+
+msgid "Blue Gradient"
+msgstr "Dégradé bleu"
+
+msgid "Client count unavailable"
+msgstr "Nombre de clients indisponible"
+
+msgid "Could not disconnect %s"
+msgstr "Impossible de déconnecter %s"
+
+msgid "Could not open the system status panel."
+msgstr "Impossible d'ouvrir le panneau d'état du système."
+
+msgid "Custom URL"
+msgstr "URL personnalisée"
+
+msgid "Disconnect wireless station %s?"
+msgstr "Déconnecter la station sans fil %s ?"
+
+msgid "Disconnected %s"
+msgstr "%s déconnecté"
+
+msgid "Disconnecting %s…"
+msgstr "Déconnexion de %s…"
+
+msgid "Download & Apply"
+msgstr "Télécharger et appliquer"
+
+msgid "Download failed"
+msgstr "Échec du téléchargement"
+
+msgid "Download failed: "
+msgstr "Échec du téléchargement : "
+
+msgid "Downloading..."
+msgstr "Téléchargement..."
+
+msgid "Enter a direct image URL to download and apply as background"
+msgstr "Saisissez l'URL directe d'une image à télécharger et appliquer comme arrière-plan"
+
+msgid "Failed to download wallpaper"
+msgstr "Échec du téléchargement du fond d'écran"
+
+msgid "Failed to remove background"
+msgstr "Échec de la suppression de l'arrière-plan"
+
+msgid "Gradient"
+msgstr "Dégradé"
+
+msgid "Last 5 minutes"
+msgstr "5 dernières minutes"
+
+msgid "Live router overview"
+msgstr "Aperçu du routeur en direct"
+
+msgid "Load average unavailable"
+msgstr "Charge moyenne indisponible"
+
+msgid "Load average: %s"
+msgstr "Charge moyenne : %s"
+
+msgid "Loading…"
+msgstr "Chargement…"
+
+msgid "Memory information unavailable"
+msgstr "Informations mémoire indisponibles"
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "Mountain View"
+msgstr "Vue montagne"
+
+msgid "Nature"
+msgstr "Nature"
+
+msgid "Nature Landscape"
+msgstr "Paysage naturel"
+
+msgid "Network information unavailable"
+msgstr "Informations réseau indisponibles"
+
+msgid "No address"
+msgstr "Aucune adresse"
+
+msgid "No associated stations"
+msgstr "Aucune station associée"
+
+msgid "No wireless radios"
+msgstr "Aucune radio sans fil"
+
+msgid "Not running"
+msgstr "Non en cours"
+
+msgid "Online Wallpaper Gallery"
+msgstr "Galerie de fonds d'écran en ligne"
+
+msgid "Open the system status panel by clicking the header status bar."
+msgstr "Ouvrez le panneau d'état du système en cliquant sur la barre d'état de l'en-tête."
+
+msgid "Purple Gradient"
+msgstr "Dégradé violet"
+
+msgid "Re-apply"
+msgstr "Réappliquer"
+
+msgid "Remove Background"
+msgstr "Supprimer l'arrière-plan"
+
+msgid "Remove current background?"
+msgstr "Supprimer l'arrière-plan actuel ?"
+
+msgid "Remove failed: "
+msgstr "Échec de la suppression : "
+
+msgid "Running"
+msgstr "En cours"
+
+msgid "Some station information is unavailable"
+msgstr "Certaines informations de station sont indisponibles"
+
+msgid "Status panel"
+msgstr "Panneau d'état"
+
+msgid "System status"
+msgstr "État du système"
+
+msgid "Technology"
+msgstr "Technologie"
+
+msgid "WAN IP addresses"
+msgstr "Adresses IP WAN"
+
+msgid "WAN throughput"
+msgstr "Débit WAN"
+
+msgid "WAN traffic data unavailable"
+msgstr "Données de trafic WAN indisponibles"
+
+msgid "Wallpaper applied successfully. Refresh the page to see the changes."
+msgstr "Fond d'écran appliqué avec succès. Rechargez la page pour voir les changements."
+
+msgid "Wi-Fi status"
+msgstr "État Wi-Fi"
+
+msgid "Wireless information unavailable"
+msgstr "Informations sans fil indisponibles"

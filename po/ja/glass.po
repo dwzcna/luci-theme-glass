@@ -305,3 +305,174 @@ msgstr "ヘッダーのスループットインジケーターが監視するネ
 #: htdocs/luci-static/resources/view/system/glass.js
 msgid "Expecting a network device name"
 msgstr "ネットワークデバイス名を入力してください"
+
+msgid "%d connected"
+msgstr "%d 台接続中"
+
+msgid "Abstract"
+msgstr "抽象"
+
+msgid "Abstract Dark"
+msgstr "抽象ダーク"
+
+msgid "Abstract Light"
+msgstr "抽象ライト"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "Available memory"
+msgstr "利用可能メモリ"
+
+msgid "Background removed. Refresh the page to see the changes."
+msgstr "背景を削除しました。ページを更新すると変更が反映されます。"
+
+msgid "Blue Gradient"
+msgstr "青グラデーション"
+
+msgid "Client count unavailable"
+msgstr "クライアント数は利用できません"
+
+msgid "Could not disconnect %s"
+msgstr "%s を切断できませんでした"
+
+msgid "Could not open the system status panel."
+msgstr "システムステータスパネルを開けませんでした。"
+
+msgid "Custom URL"
+msgstr "カスタム URL"
+
+msgid "Disconnect wireless station %s?"
+msgstr "無線ステーション %s を切断しますか？"
+
+msgid "Disconnected %s"
+msgstr "%s を切断しました"
+
+msgid "Disconnecting %s…"
+msgstr "%s を切断中…"
+
+msgid "Download & Apply"
+msgstr "ダウンロードして適用"
+
+msgid "Download failed"
+msgstr "ダウンロード失敗"
+
+msgid "Download failed: "
+msgstr "ダウンロード失敗: "
+
+msgid "Downloading..."
+msgstr "ダウンロード中…"
+
+msgid "Enter a direct image URL to download and apply as background"
+msgstr "画像の直接URLを入力してダウンロードし背景に適用"
+
+msgid "Failed to download wallpaper"
+msgstr "壁紙のダウンロードに失敗しました"
+
+msgid "Failed to remove background"
+msgstr "背景の削除に失敗しました"
+
+msgid "Gradient"
+msgstr "グラデーション"
+
+msgid "Last 5 minutes"
+msgstr "直近5分"
+
+msgid "Live router overview"
+msgstr "ルーターのライブ概要"
+
+msgid "Load average unavailable"
+msgstr "負荷平均は利用できません"
+
+msgid "Load average: %s"
+msgstr "負荷平均: %s"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Memory information unavailable"
+msgstr "メモリ情報は利用できません"
+
+msgid "Minimal"
+msgstr "ミニマル"
+
+msgid "Mountain View"
+msgstr "山の景色"
+
+msgid "Nature"
+msgstr "自然"
+
+msgid "Nature Landscape"
+msgstr "自然風景"
+
+msgid "Network information unavailable"
+msgstr "ネットワーク情報は利用できません"
+
+msgid "No address"
+msgstr "アドレスなし"
+
+msgid "No associated stations"
+msgstr "接続中のステーションなし"
+
+msgid "No wireless radios"
+msgstr "無線ラジオなし"
+
+msgid "Not running"
+msgstr "実行されていません"
+
+msgid "Online Wallpaper Gallery"
+msgstr "オンライン壁紙ギャラリー"
+
+msgid "Open the system status panel by clicking the header status bar."
+msgstr "ヘッダーのステータスバーをクリックしてシステムステータスパネルを開きます。"
+
+msgid "Purple Gradient"
+msgstr "紫グラデーション"
+
+msgid "Re-apply"
+msgstr "再適用"
+
+msgid "Remove Background"
+msgstr "背景を削除"
+
+msgid "Remove current background?"
+msgstr "現在の背景を削除しますか？"
+
+msgid "Remove failed: "
+msgstr "削除失敗: "
+
+msgid "Running"
+msgstr "実行中"
+
+msgid "Some station information is unavailable"
+msgstr "一部のステーション情報は利用できません"
+
+msgid "Status panel"
+msgstr "ステータスパネル"
+
+msgid "System status"
+msgstr "システムステータス"
+
+msgid "Technology"
+msgstr "テクノロジー"
+
+msgid "WAN IP addresses"
+msgstr "WAN IPアドレス"
+
+msgid "WAN throughput"
+msgstr "WANスループット"
+
+msgid "WAN traffic data unavailable"
+msgstr "WANトラフィックデータは利用できません"
+
+msgid "Wallpaper applied successfully. Refresh the page to see the changes."
+msgstr "壁紙を正常に適用しました。ページを更新すると変更が反映されます。"
+
+msgid "Wi-Fi status"
+msgstr "Wi-Fiステータス"
+
+msgid "Wireless information unavailable"
+msgstr "無線情報は利用できません"

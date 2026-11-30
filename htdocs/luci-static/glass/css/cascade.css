@@ -2143,9 +2143,6 @@ body.modal-overlay-active #modal_overlay {
     line-height: 2.25rem;
     padding-block: 0;
   }
-  button#status-indicators:not(:empty) + .header-actions {
-    margin-left: 0;
-  }
 }
 /* Mobile: tighter spacing */
 @media (max-width: 640px) {

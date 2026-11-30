@@ -318,3 +318,174 @@ msgstr "Netzwerkgerät, das die Durchsatzanzeige in der Kopfzeile überwacht. Le
 #: htdocs/luci-static/resources/view/system/glass.js
 msgid "Expecting a network device name"
 msgstr "Netzwerkgerätename erwartet"
+
+msgid "%d connected"
+msgstr "%d verbunden"
+
+msgid "Abstract"
+msgstr "Abstrakt"
+
+msgid "Abstract Dark"
+msgstr "Abstrakt Dunkel"
+
+msgid "Abstract Light"
+msgstr "Abstrakt Hell"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "Available memory"
+msgstr "Verfügbarer Speicher"
+
+msgid "Background removed. Refresh the page to see the changes."
+msgstr "Hintergrund entfernt. Seite neu laden, um die Änderungen zu sehen."
+
+msgid "Blue Gradient"
+msgstr "Blauer Verlauf"
+
+msgid "Client count unavailable"
+msgstr "Client-Anzahl nicht verfügbar"
+
+msgid "Could not disconnect %s"
+msgstr "%s konnte nicht getrennt werden"
+
+msgid "Could not open the system status panel."
+msgstr "Systemstatus-Panel konnte nicht geöffnet werden."
+
+msgid "Custom URL"
+msgstr "Benutzerdefinierte URL"
+
+msgid "Disconnect wireless station %s?"
+msgstr "WLAN-Station %s trennen?"
+
+msgid "Disconnected %s"
+msgstr "%s getrennt"
+
+msgid "Disconnecting %s…"
+msgstr "%s wird getrennt…"
+
+msgid "Download & Apply"
+msgstr "Herunterladen & anwenden"
+
+msgid "Download failed"
+msgstr "Download fehlgeschlagen"
+
+msgid "Download failed: "
+msgstr "Download fehlgeschlagen: "
+
+msgid "Downloading..."
+msgstr "Wird heruntergeladen..."
+
+msgid "Enter a direct image URL to download and apply as background"
+msgstr "Direkte Bild-URL eingeben, um sie als Hintergrund herunterzuladen und anzuwenden"
+
+msgid "Failed to download wallpaper"
+msgstr "Hintergrundbild konnte nicht heruntergeladen werden"
+
+msgid "Failed to remove background"
+msgstr "Hintergrund konnte nicht entfernt werden"
+
+msgid "Gradient"
+msgstr "Verlauf"
+
+msgid "Last 5 minutes"
+msgstr "Letzte 5 Minuten"
+
+msgid "Live router overview"
+msgstr "Live-Routerübersicht"
+
+msgid "Load average unavailable"
+msgstr "Load-Durchschnitt nicht verfügbar"
+
+msgid "Load average: %s"
+msgstr "Load-Durchschnitt: %s"
+
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+msgid "Memory information unavailable"
+msgstr "Speicherinformationen nicht verfügbar"
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "Mountain View"
+msgstr "Bergblick"
+
+msgid "Nature"
+msgstr "Natur"
+
+msgid "Nature Landscape"
+msgstr "Naturlandschaft"
+
+msgid "Network information unavailable"
+msgstr "Netzwerkinformationen nicht verfügbar"
+
+msgid "No address"
+msgstr "Keine Adresse"
+
+msgid "No associated stations"
+msgstr "Keine verbundenen Stationen"
+
+msgid "No wireless radios"
+msgstr "Keine WLAN-Funkgeräte"
+
+msgid "Not running"
+msgstr "Läuft nicht"
+
+msgid "Online Wallpaper Gallery"
+msgstr "Online-Hintergrundgalerie"
+
+msgid "Open the system status panel by clicking the header status bar."
+msgstr "Öffnen Sie das Systemstatus-Panel durch Klick auf die Statusleiste im Header."
+
+msgid "Purple Gradient"
+msgstr "Lila Verlauf"
+
+msgid "Re-apply"
+msgstr "Erneut anwenden"
+
+msgid "Remove Background"
+msgstr "Hintergrund entfernen"
+
+msgid "Remove current background?"
+msgstr "Aktuellen Hintergrund entfernen?"
+
+msgid "Remove failed: "
+msgstr "Entfernen fehlgeschlagen: "
+
+msgid "Running"
+msgstr "Läuft"
+
+msgid "Some station information is unavailable"
+msgstr "Einige Stationsinformationen sind nicht verfügbar"
+
+msgid "Status panel"
+msgstr "Status-Panel"
+
+msgid "System status"
+msgstr "Systemstatus"
+
+msgid "Technology"
+msgstr "Technik"
+
+msgid "WAN IP addresses"
+msgstr "WAN-IP-Adressen"
+
+msgid "WAN throughput"
+msgstr "WAN-Durchsatz"
+
+msgid "WAN traffic data unavailable"
+msgstr "WAN-Traffic-Daten nicht verfügbar"
+
+msgid "Wallpaper applied successfully. Refresh the page to see the changes."
+msgstr "Hintergrundbild erfolgreich angewendet. Seite neu laden, um die Änderungen zu sehen."
+
+msgid "Wi-Fi status"
+msgstr "WLAN-Status"
+
+msgid "Wireless information unavailable"
+msgstr "WLAN-Informationen nicht verfügbar"

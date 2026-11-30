@@ -303,3 +303,174 @@ msgstr "헤더 처리량 표시기가 모니터링하는 네트워크 디바이�
 #: htdocs/luci-static/resources/view/system/glass.js
 msgid "Expecting a network device name"
 msgstr "네트워크 디바이스 이름을 입력하세요"
+
+msgid "%d connected"
+msgstr "%d개 연결됨"
+
+msgid "Abstract"
+msgstr "추상"
+
+msgid "Abstract Dark"
+msgstr "추상 어두운"
+
+msgid "Abstract Light"
+msgstr "추상 밝은"
+
+msgid "All"
+msgstr "전체"
+
+msgid "Apply"
+msgstr "적용"
+
+msgid "Available memory"
+msgstr "사용 가능 메모리"
+
+msgid "Background removed. Refresh the page to see the changes."
+msgstr "배경이 제거되었습니다. 페이지를 새로고침하면 변경 사항이 적용됩니다."
+
+msgid "Blue Gradient"
+msgstr "파란색 그라데이션"
+
+msgid "Client count unavailable"
+msgstr "클라이언트 수 사용 불가"
+
+msgid "Could not disconnect %s"
+msgstr "%s 연결을 해제할 수 없습니다"
+
+msgid "Could not open the system status panel."
+msgstr "시스템 상태 패널을 열 수 없습니다."
+
+msgid "Custom URL"
+msgstr "사용자 지정 URL"
+
+msgid "Disconnect wireless station %s?"
+msgstr "무선 단말 %s 연결을 해제할까요?"
+
+msgid "Disconnected %s"
+msgstr "%s 연결 해제됨"
+
+msgid "Disconnecting %s…"
+msgstr "%s 연결 해제 중…"
+
+msgid "Download & Apply"
+msgstr "다운로드 및 적용"
+
+msgid "Download failed"
+msgstr "다운로드 실패"
+
+msgid "Download failed: "
+msgstr "다운로드 실패: "
+
+msgid "Downloading..."
+msgstr "다운로드 중..."
+
+msgid "Enter a direct image URL to download and apply as background"
+msgstr "배경으로 다운로드하여 적용할 이미지의 직접 URL을 입력하세요"
+
+msgid "Failed to download wallpaper"
+msgstr "배경화면 다운로드 실패"
+
+msgid "Failed to remove background"
+msgstr "배경 제거 실패"
+
+msgid "Gradient"
+msgstr "그라데이션"
+
+msgid "Last 5 minutes"
+msgstr "최근 5분"
+
+msgid "Live router overview"
+msgstr "실시간 라우터 개요"
+
+msgid "Load average unavailable"
+msgstr "부하 평균 사용 불가"
+
+msgid "Load average: %s"
+msgstr "부하 평균: %s"
+
+msgid "Loading…"
+msgstr "로딩 중…"
+
+msgid "Memory information unavailable"
+msgstr "메모리 정보 사용 불가"
+
+msgid "Minimal"
+msgstr "미니멀"
+
+msgid "Mountain View"
+msgstr "산 전망"
+
+msgid "Nature"
+msgstr "자연"
+
+msgid "Nature Landscape"
+msgstr "자연 풍경"
+
+msgid "Network information unavailable"
+msgstr "네트워크 정보 사용 불가"
+
+msgid "No address"
+msgstr "주소 없음"
+
+msgid "No associated stations"
+msgstr "연결된 단말 없음"
+
+msgid "No wireless radios"
+msgstr "무선 라디오 없음"
+
+msgid "Not running"
+msgstr "실행 중 아님"
+
+msgid "Online Wallpaper Gallery"
+msgstr "온라인 배경화면 갤러리"
+
+msgid "Open the system status panel by clicking the header status bar."
+msgstr "헤더 상태 표시줄을 클릭하여 시스템 상태 패널을 여세요."
+
+msgid "Purple Gradient"
+msgstr "보라색 그라데이션"
+
+msgid "Re-apply"
+msgstr "다시 적용"
+
+msgid "Remove Background"
+msgstr "배경 제거"
+
+msgid "Remove current background?"
+msgstr "현재 배경을 제거할까요?"
+
+msgid "Remove failed: "
+msgstr "제거 실패: "
+
+msgid "Running"
+msgstr "실행 중"
+
+msgid "Some station information is unavailable"
+msgstr "일부 단말 정보를 사용할 수 없습니다"
+
+msgid "Status panel"
+msgstr "상태 패널"
+
+msgid "System status"
+msgstr "시스템 상태"
+
+msgid "Technology"
+msgstr "기술"
+
+msgid "WAN IP addresses"
+msgstr "WAN IP 주소"
+
+msgid "WAN throughput"
+msgstr "WAN 처리량"
+
+msgid "WAN traffic data unavailable"
+msgstr "WAN 트래픽 데이터 사용 불가"
+
+msgid "Wallpaper applied successfully. Refresh the page to see the changes."
+msgstr "배경화면이 적용되었습니다. 페이지를 새로고침하면 변경 사항이 적용됩니다."
+
+msgid "Wi-Fi status"
+msgstr "Wi-Fi 상태"
+
+msgid "Wireless information unavailable"
+msgstr "무선 정보 사용 불가"

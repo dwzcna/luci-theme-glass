@@ -410,3 +410,87 @@ msgstr "頂欄吞吐指示器監測的網路設備。留空則自動偵測 WAN �
 #: htdocs/luci-static/resources/view/system/glass.js
 msgid "Expecting a network device name"
 msgstr "請輸入網路設備名稱"
+
+msgid "Abstract"
+msgstr "抽象"
+
+msgid "Abstract Dark"
+msgstr "抽象深色"
+
+msgid "Abstract Light"
+msgstr "抽象浅色"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Apply"
+msgstr "套用"
+
+msgid "Background removed. Refresh the page to see the changes."
+msgstr "背景已移除。重新整理頁面以查看變更。"
+
+msgid "Blue Gradient"
+msgstr "藍色漸層"
+
+msgid "Custom URL"
+msgstr "自訂 URL"
+
+msgid "Download & Apply"
+msgstr "下載並套用"
+
+msgid "Download failed"
+msgstr "下載失敗"
+
+msgid "Download failed: "
+msgstr "下載失敗："
+
+msgid "Downloading..."
+msgstr "下載中…"
+
+msgid "Enter a direct image URL to download and apply as background"
+msgstr "輸入圖片直連 URL 以下載並套用為背景"
+
+msgid "Failed to download wallpaper"
+msgstr "桌布下載失敗"
+
+msgid "Failed to remove background"
+msgstr "移除背景失敗"
+
+msgid "Gradient"
+msgstr "漸層"
+
+msgid "Minimal"
+msgstr "極簡"
+
+msgid "Mountain View"
+msgstr "山景"
+
+msgid "Nature"
+msgstr "自然"
+
+msgid "Nature Landscape"
+msgstr "自然風景"
+
+msgid "Online Wallpaper Gallery"
+msgstr "線上桌布庫"
+
+msgid "Purple Gradient"
+msgstr "紫色漸層"
+
+msgid "Re-apply"
+msgstr "重新套用"
+
+msgid "Remove Background"
+msgstr "移除背景"
+
+msgid "Remove current background?"
+msgstr "移除目前背景？"
+
+msgid "Remove failed: "
+msgstr "移除失敗："
+
+msgid "Technology"
+msgstr "科技"
+
+msgid "Wallpaper applied successfully. Refresh the page to see the changes."
+msgstr "桌布套用成功。重新整理頁面以查看變更。"
