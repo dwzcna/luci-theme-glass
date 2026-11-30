@@ -454,3 +454,43 @@ msgstr ""
 #: htdocs/luci-static/resources/status-panel-glass.js:215
 msgid "Wireless information unavailable"
 msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Top 3 processes by CPU usage"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "PID %s · CPU %s%%"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "End"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "End process %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "End process %s (%s)?"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Ending process %s…"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Termination signal sent to process %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Could not end process %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "No running processes"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Process information unavailable"
+msgstr ""

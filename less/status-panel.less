@@ -164,17 +164,24 @@
     margin-inline-start: var(--space-sm);
   }
 
-  .glass-status-station {
+  .glass-status-station,
+  .glass-status-process {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-sm);
     padding: var(--space-sm) 0;
+  }
 
-    + .glass-status-station {
-      border-top: 1px solid var(--color-separator);
-    }
+  .glass-status-station + .glass-status-station,
+  .glass-status-process + .glass-status-process {
+    border-top: 1px solid var(--color-separator);
+  }
+
+  .glass-status-process > div {
+    flex: 1 1 15rem;
+    min-width: 0;
   }
 
   .glass-status-feedback:not(:empty) {
