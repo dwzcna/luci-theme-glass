@@ -35,6 +35,16 @@
   --bg-gradient: linear-gradient(135deg, #2c2e3a 0%, #353848 50%, #2a2d38 100%);
 }
 /* ---- Dark-mode-specific overrides ---- */
+/* Outline the readouts so bright wallpaper can show through the panel. */
+#glass-status-panel {
+  --color-text-secondary: #e1e1e6;
+  --status-down: #bfdeff;
+  --status-up: #efd3ff;
+  text-shadow: -1px 0 #202024, 1px 0 #202024, 0 -1px #202024, 0 1px #202024;
+}
+#glass-status-panel .glass-status-graph {
+  filter: drop-shadow(0 1px 0 #202024);
+}
 /* Inputs need darker backgrounds */
 .cbi-input-text,
 .cbi-input-password,
