@@ -234,8 +234,7 @@ return baseclass.extend({
 
 			const focused = document.activeElement?.dataset.process;
 			const rows = processes.filter(proc => Number.isSafeInteger(Number(proc.PID)) && Number(proc.PID) > 0)
-				.sort((a, b) => (parseFloat(b['%CPU']) || 0) - (parseFloat(a['%CPU']) || 0)
-						|| (parseFloat(b['%MEM']) || 0) - (parseFloat(a['%MEM']) || 0) || a.PID - b.PID)
+				.sort((a, b) => (parseFloat(b['%CPU']) || 0) - (parseFloat(a['%CPU']) || 0) || a.PID - b.PID)
 				.slice(0, 3).map(proc => {
 					const pid = String(proc.PID);
 					const button = canExecKill && canExecFile ? E('button', { type: 'button',
@@ -247,8 +246,7 @@ return baseclass.extend({
 					return E('li', { class: 'glass-status-process' }, [
 						E('div', {}, [
 							E('strong', {}, [ proc.COMMAND ]),
-							placeholder(_('PID %s · CPU %s%% · Memory %s%%').format(pid,
-								parseFloat(proc['%CPU']) || 0, parseFloat(proc['%MEM']) || 0))
+							placeholder(_('PID %s · CPU %s%%').format(pid, parseFloat(proc['%CPU']) || 0))
 						]), button
 					]);
 				});

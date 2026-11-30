@@ -460,7 +460,7 @@ msgid "Top 3 processes by CPU usage"
 msgstr ""
 
 #: htdocs/luci-static/resources/status-panel-glass.js
-msgid "PID %s · CPU %s%% · Memory %s%%"
+msgid "PID %s · CPU %s%%"
 msgstr ""
 
 #: htdocs/luci-static/resources/status-panel-glass.js

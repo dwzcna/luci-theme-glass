@@ -371,8 +371,8 @@ msgid "Top 3 processes by CPU usage"
 msgstr "CPU 使用率前三的處理程序"
 
 #: htdocs/luci-static/resources/status-panel-glass.js
-msgid "PID %s · CPU %s%% · Memory %s%%"
-msgstr "PID %s · CPU %s%% · 記憶體 %s%%"
+msgid "PID %s · CPU %s%%"
+msgstr "PID %s · CPU %s%%"
 
 #: htdocs/luci-static/resources/status-panel-glass.js
 msgid "End"
