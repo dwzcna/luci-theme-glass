@@ -139,20 +139,48 @@
     }
   }
 
-  .glass-status-radio {
+  .glass-status-radio-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-sm);
+  }
+
+  .glass-status-radio-name {
     display: flex;
     align-items: baseline;
     gap: var(--space-sm);
   }
 
-  .glass-status-radio-details {
-    flex: 1;
-    min-width: 0;
+  .glass-status-radio-ssids {
+    margin-inline-start: calc(0.5rem + var(--space-sm));
   }
 
-  .glass-status-radio-count {
-    text-align: end;
+  .glass-status-radio-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    margin-inline-start: auto;
     font-variant-numeric: tabular-nums;
+  }
+
+  .glass-status-radio-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    white-space: nowrap;
+
+    + .glass-status-radio-metric {
+      border-inline-start: 1px solid var(--color-separator);
+      padding-inline-start: var(--space-xs);
+    }
+
+    svg {
+      display: block;
+      width: 1em;
+      height: 1em;
+    }
   }
 
   .glass-status-dot {

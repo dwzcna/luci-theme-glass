@@ -11,6 +11,12 @@ const callAccess = rpc.declare({
 	expect: { access: false }
 });
 
+const radioMetricIcons = {
+	clients: 'M10.5 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0zM3 13.5v-1a5 5 0 0 1 10 0v1',
+	upload: 'M8 11V2.5M4.5 6 8 2.5 11.5 6M3 13.5h10',
+	download: 'M8 2.5V11M4.5 7.5 8 11l3.5-3.5M3 13.5h10'
+};
+
 function formatMemory(bytes) {
 	const units = [ 'B', 'KB', 'MB', 'GB', 'TB' ];
 	const index = Math.min(units.length - 1, Math.max(0, Math.floor(Math.log2(bytes || 1) / 10)));
@@ -34,6 +40,54 @@ function svg(name, attrs) {
 	for (const key of Object.keys(attrs))
 		node.setAttribute(key, attrs[key]);
 	return node;
+}
+
+function radioTraffic(groups) {
+	if (groups.some(({ peers }) => peers === null))
+		return null;
+
+	const clients = new Map();
+	for (const { peers } of groups) {
+		for (const peer of peers) {
+			const mac = peer.mac.toLowerCase();
+			const counters = clients.get(mac) ?? {};
+			// iwinfo reports RX and TX from the AP's perspective.
+			for (const direction of [ 'rx', 'tx' ]) {
+				const bytes = peer[direction]?.bytes;
+				if (Number.isFinite(bytes) && bytes >= 0)
+					counters[direction] = Math.max(counters[direction] ?? 0, bytes);
+			}
+			clients.set(mac, counters);
+		}
+	}
+
+	const total = direction => {
+		const values = Array.from(clients.values(), counters => counters[direction]);
+		return values.every(Number.isFinite) ? values.reduce((sum, bytes) => sum + bytes, 0) : null;
+	};
+	return { count: clients.size, upload: total('rx'), download: total('tx') };
+}
+
+function formatTrafficBytes(bytes) {
+	if (bytes === null)
+		return '—';
+
+	const units = [ 'B', 'kB', 'MB', 'GB', 'TB', 'PB' ];
+	let unit = 0;
+	while (bytes >= 1000 && unit < units.length - 1) {
+		bytes /= 1000;
+		unit++;
+	}
+	return bytes.toLocaleString(undefined, { maximumFractionDigits: 1 }) + ' ' + units[unit];
+}
+
+function radioMetric(icon, value, label) {
+	const graphic = svg('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' });
+	graphic.append(svg('path', { d: radioMetricIcons[icon], fill: 'none', stroke: 'currentColor',
+		'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+	return E('span', { class: 'glass-status-radio-metric', role: 'img', 'aria-label': label, title: label }, [
+		graphic, value
+	]);
 }
 
 function cpuCounters(text) {
@@ -282,18 +336,28 @@ return baseclass.extend({
 			const names = networks.map(net => net.getActiveSSID() || net.getSSID()).filter(Boolean);
 			const isUp = radio.isUp();
 			const radioGroups = groups.filter(({ net }) => net.getWifiDeviceName() === radioName);
-			const count = radioGroups.some(({ peers }) => peers === null) ? null
-				: new Set(radioGroups.flatMap(({ peers }) => peers.map(peer => peer.mac.toLowerCase()))).size;
+			const traffic = radioTraffic(radioGroups);
+			const metrics = [ traffic === null
+				? radioMetric('clients', '—', _('Client count unavailable'))
+				: radioMetric('clients', String(traffic.count), _('%d connected').format(traffic.count)) ];
+			if (traffic?.count > 0) {
+				const upload = formatTrafficBytes(traffic.upload);
+				const download = formatTrafficBytes(traffic.download);
+				metrics.push(radioMetric('upload', upload, _('Upload') + ': ' + upload),
+					radioMetric('download', download, _('Download') + ': ' + download));
+			}
+
 			return E('div', { class: 'glass-status-radio' }, [
-				E('span', { class: 'glass-status-dot' + (isUp ? ' is-up' : ''),
-					role: 'img', 'aria-label': isUp ? _('Running') : _('Not running') }),
-				E('div', { class: 'glass-status-radio-details' }, [
-					E('strong', {}, [ radioName ]),
-					names.length ? placeholder([...new Set(names)].join(', ')) : null
+				E('div', { class: 'glass-status-radio-line' }, [
+					E('div', { class: 'glass-status-radio-name' }, [
+						E('span', { class: 'glass-status-dot' + (isUp ? ' is-up' : ''),
+							role: 'img', 'aria-label': isUp ? _('Running') : _('Not running') }),
+						E('strong', {}, [ radioName ])
+					]),
+					E('small', { class: 'glass-status-radio-metrics' }, metrics)
 				]),
-				E('small', { class: 'glass-status-radio-count' }, [
-					count === null ? _('Client count unavailable') : _('%d connected').format(count)
-				])
+				names.length ? E('p', { class: 'glass-status-muted glass-status-radio-ssids' },
+					[ [...new Set(names)].join(', ') ]) : null
 			]);
 		}) : [ placeholder(_('No wireless radios')) ]));
 
