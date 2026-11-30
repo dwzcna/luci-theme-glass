@@ -2783,6 +2783,14 @@ progress::-moz-progress-bar {
   align-items: baseline;
   gap: var(--space-sm);
 }
+#glass-status-panel .glass-status-radio-details {
+  flex: 1;
+  min-width: 0;
+}
+#glass-status-panel .glass-status-radio-count {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
 #glass-status-panel .glass-status-dot {
   flex: 0 0 0.5rem;
   height: 0.5rem;

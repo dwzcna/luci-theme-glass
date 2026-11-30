@@ -494,3 +494,19 @@ msgstr ""
 #: htdocs/luci-static/resources/status-panel-glass.js
 msgid "Process information unavailable"
 msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Running"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Not running"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Client count unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "%d connected"
+msgstr ""

@@ -405,3 +405,19 @@ msgstr "沒有執行中的處理程序"
 #: htdocs/luci-static/resources/status-panel-glass.js
 msgid "Process information unavailable"
 msgstr "無法取得處理程序資訊"
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Running"
+msgstr "運作中"
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Not running"
+msgstr "未運作"
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Client count unavailable"
+msgstr "連線數未知"
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "%d connected"
+msgstr "已連線 %d 台"

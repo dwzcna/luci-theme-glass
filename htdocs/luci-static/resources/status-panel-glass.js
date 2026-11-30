@@ -340,27 +340,40 @@ return baseclass.extend({
 			L.resolveDefault(callAccess('ubus', 'iwinfo', 'assoclist'), false)
 		]);
 		const active = nets.filter(net => net.getMode() === 'ap' && !net.isDisabled() && net.isUp());
-		const groups = canRead ? await Promise.all(active.map(async net => {
+		const groups = await Promise.all(active.map(async net => {
+			if (!canRead)
+				return { net, peers: null, canDisconnect: false };
+
 			const [ peers, canDisconnect ] = await Promise.all([
 				L.resolveDefault(net.getAssocList(), null),
 				net.isClientDisconnectSupported()
 					? L.resolveDefault(callAccess('ubus', 'hostapd.' + net.getIfname(), 'del_client'), false)
 					: false
 			]);
-			return { net, peers, canDisconnect };
-		})) : [];
+			const stations = peers?.filter(peer => typeof peer?.mac === 'string'
+				&& /^([0-9a-f]{2}:){5}[0-9a-f]{2}$/i.test(peer.mac));
+			return { net, peers: stations ?? null, canDisconnect };
+		}));
 		if (!this.dialog.open)
 			return;
 
 		this.wifi.replaceChildren(...(radios.length ? radios.map(radio => {
-			const networks = nets.filter(net => net.getWifiDeviceName() === radio.getName());
+			const radioName = radio.getName();
+			const networks = nets.filter(net => net.getWifiDeviceName() === radioName);
 			const names = networks.map(net => net.getActiveSSID() || net.getSSID()).filter(Boolean);
 			const isUp = radio.isUp();
+			const radioGroups = groups.filter(({ net }) => net.getWifiDeviceName() === radioName);
+			const count = radioGroups.some(({ peers }) => peers === null) ? null
+				: new Set(radioGroups.flatMap(({ peers }) => peers.map(peer => peer.mac.toLowerCase()))).size;
 			return E('div', { class: 'glass-status-radio' }, [
-				E('span', { class: 'glass-status-dot' + (isUp ? ' is-up' : '') }),
-				E('div', {}, [
-					E('strong', {}, [ radio.getName() + ' · ' + (isUp ? _('Up') : _('Down')) ]),
+				E('span', { class: 'glass-status-dot' + (isUp ? ' is-up' : ''),
+					role: 'img', 'aria-label': isUp ? _('Running') : _('Not running') }),
+				E('div', { class: 'glass-status-radio-details' }, [
+					E('strong', {}, [ radioName ]),
 					names.length ? placeholder([...new Set(names)].join(', ')) : null
+				]),
+				E('small', { class: 'glass-status-radio-count' }, [
+					count === null ? _('Client count unavailable') : _('%d connected').format(count)
 				])
 			]);
 		}) : [ placeholder(_('No wireless radios')) ]));
@@ -369,8 +382,6 @@ return baseclass.extend({
 		const rows = [];
 		for (const { net, peers, canDisconnect } of groups) {
 			for (const peer of peers || []) {
-				if (!/^([0-9a-f]{2}:){5}[0-9a-f]{2}$/i.test(peer.mac))
-					continue;
 				const key = net.getIfname() + '/' + peer.mac;
 				const name = hints?.getHostnameByMACAddr(peer.mac);
 				const ssid = net.getActiveSSID() || net.getSSID() || net.getIfname();
@@ -391,7 +402,7 @@ return baseclass.extend({
 			}
 		}
 
-		const unavailable = (!canRead && active.length) || groups.some(group => group.peers == null);
+		const unavailable = groups.some(({ peers }) => peers === null);
 		this.stations.replaceChildren(
 			...(rows.length ? [ E('ul', { class: 'glass-status-stations' }, rows) ] : []),
 			...(unavailable ? [ placeholder(_('Some station information is unavailable')) ]
