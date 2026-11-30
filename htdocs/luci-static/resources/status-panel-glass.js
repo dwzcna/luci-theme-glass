@@ -11,6 +11,20 @@ const callAccess = rpc.declare({
 	expect: { access: false }
 });
 
+const callProcessList = rpc.declare({
+	object: 'luci',
+	method: 'getProcessList',
+	expect: { result: [] }
+});
+
+function formatMemory(bytes) {
+	const units = [ 'B', 'KB', 'MB', 'GB', 'TB' ];
+	const index = Math.min(units.length - 1, Math.max(0, Math.floor(Math.log2(bytes || 1) / 10)));
+	return (bytes / Math.pow(1024, index)).toLocaleString(undefined, {
+		minimumSignificantDigits: 3, maximumSignificantDigits: 3
+	}) + ' ' + units[index];
+}
+
 function section(title, className, children) {
 	return E('section', { class: 'glass-status-card ' + className }, [
 		E('h3', {}, [ title ]), ...children
@@ -62,6 +76,8 @@ return baseclass.extend({
 		this.memory = E('strong', { class: 'glass-status-value' });
 		this.memoryDetail = placeholder('');
 		this.memoryBar = E('progress', { max: '100', 'aria-label': _('Available memory') });
+		this.processes = E('div', {}, [ placeholder(_('Loading…')) ]);
+		this.processFeedback = E('p', { class: 'glass-status-feedback', role: 'status' });
 		this.wan = E('div', {}, [ placeholder(_('Loading…')) ]);
 		this.wifi = E('div', {}, [ placeholder(_('Loading…')) ]);
 		this.stations = E('div', {}, [ placeholder(_('Loading…')) ]);
@@ -84,6 +100,7 @@ return baseclass.extend({
 				]),
 				section(_('CPU'), '', [ this.cpu, this.load ]),
 				section(_('Available memory'), '', [ this.memory, this.memoryDetail, this.memoryBar ]),
+				section(_('Top 3 processes by CPU usage'), 'glass-status-wide', [ this.processes, this.processFeedback ]),
 				section(_('WAN IP addresses'), '', [ this.wan ]),
 				section(_('Wi-Fi status'), '', [ this.wifi ]),
 				section(_('Associated stations'), 'glass-status-wide', [ this.stations, this.feedback ])
@@ -138,8 +155,10 @@ return baseclass.extend({
 		const available = memory?.available ?? memory?.free;
 		if (total > 0 && Number.isFinite(available)) {
 			const pct = Math.min(100, Math.max(0, available / total * 100));
-			this.memory.textContent = Math.round(pct) + '%';
-			this.memoryDetail.textContent = '%s / %s'.format(this.status.formatBytes(available), this.status.formatBytes(total));
+			this.memory.textContent = pct.toLocaleString(undefined, {
+				minimumSignificantDigits: 3, maximumSignificantDigits: 3
+			}) + '%';
+			this.memoryDetail.textContent = '%s / %s'.format(formatMemory(available), formatMemory(total));
 			this.memoryBar.value = pct;
 			this.memoryBar.hidden = false;
 		} else {
@@ -147,6 +166,8 @@ return baseclass.extend({
 			this.memoryDetail.textContent = _('Memory information unavailable');
 			this.memoryBar.hidden = true;
 		}
+
+		this.refreshProcesses();
 
 		if (this.cpuLoading)
 			return;
@@ -196,6 +217,78 @@ return baseclass.extend({
 				return command + x + ' ' + y;
 			}).join(' ');
 			line.setAttribute('d', path);
+		}
+	},
+
+	refreshProcesses() {
+		if (!this.dialog.open || this.processRequest)
+			return this.processRequest;
+
+		this.processRequest = Promise.all([
+			callProcessList(),
+			L.resolveDefault(callAccess('file', '/bin/kill', 'exec'), false),
+			L.resolveDefault(callAccess('ubus', 'file', 'exec'), false)
+		]).then(([ processes, canExecKill, canExecFile ]) => {
+			if (!this.dialog.open)
+				return;
+
+			const focused = document.activeElement?.dataset.process;
+			const rows = processes.filter(proc => Number.isSafeInteger(Number(proc.PID)) && Number(proc.PID) > 0)
+				.sort((a, b) => (parseFloat(b['%CPU']) || 0) - (parseFloat(a['%CPU']) || 0)
+						|| (parseFloat(b['%MEM']) || 0) - (parseFloat(a['%MEM']) || 0) || a.PID - b.PID)
+				.slice(0, 3).map(proc => {
+					const pid = String(proc.PID);
+					const button = canExecKill && canExecFile ? E('button', { type: 'button',
+						class: 'cbi-button cbi-button-remove', 'data-process': pid,
+						'aria-label': _('End process %s').format(pid),
+						click: ev => this.terminateProcess(proc, ev.currentTarget) }, [ _('End') ]) : null;
+					if (button)
+						button.disabled = this.pending.has('process/' + pid);
+					return E('li', { class: 'glass-status-process' }, [
+						E('div', {}, [
+							E('strong', {}, [ proc.COMMAND ]),
+							placeholder(_('PID %s · CPU %s%% · Memory %s%%').format(pid,
+								parseFloat(proc['%CPU']) || 0, parseFloat(proc['%MEM']) || 0))
+						]), button
+					]);
+				});
+			this.processes.replaceChildren(rows.length ? E('ul', {}, rows) : placeholder(_('No running processes')));
+			if (focused) {
+				const button = Array.from(this.processes.querySelectorAll('[data-process]'))
+					.find(el => el.dataset.process === focused && !el.disabled);
+				(button || this.dialog.querySelector('.glass-status-close')).focus({ preventScroll: true });
+			}
+		}).catch(() => {
+			if (this.dialog.open)
+				this.processes.replaceChildren(placeholder(_('Process information unavailable')));
+		}).finally(() => { this.processRequest = null; });
+		return this.processRequest;
+	},
+
+	async terminateProcess(proc, button) {
+		const pid = String(proc.PID);
+		const key = 'process/' + pid;
+		if (this.pending.has(key) || !window.confirm(_('End process %s (%s)?').format(pid, proc.COMMAND)))
+			return;
+
+		this.pending.add(key);
+		button.disabled = true;
+		this.processFeedback.textContent = _('Ending process %s…').format(pid);
+		try {
+			const result = await fs.exec('/bin/kill', [ '-15', pid ]);
+			if (result.code !== 0)
+				throw new Error('Terminate failed');
+			this.processFeedback.textContent = _('Termination signal sent to process %s').format(pid);
+		} catch (e) {
+			this.processFeedback.textContent = _('Could not end process %s').format(pid);
+		} finally {
+			this.pending.delete(key);
+			const current = Array.from(this.processes.querySelectorAll('[data-process]'))
+				.find(el => el.dataset.process === pid);
+			if (current)
+				current.disabled = false;
+			await this.processRequest;
+			await this.refreshProcesses();
 		}
 	},
 

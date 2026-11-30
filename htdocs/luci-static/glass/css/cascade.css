@@ -2798,7 +2798,8 @@ progress::-moz-progress-bar {
 #glass-status-panel .glass-status-addresses small {
   margin-inline-start: var(--space-sm);
 }
-#glass-status-panel .glass-status-station {
+#glass-status-panel .glass-status-station,
+#glass-status-panel .glass-status-process {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2806,8 +2807,13 @@ progress::-moz-progress-bar {
   gap: var(--space-sm);
   padding: var(--space-sm) 0;
 }
-#glass-status-panel .glass-status-station + .glass-status-station {
+#glass-status-panel .glass-status-station + .glass-status-station,
+#glass-status-panel .glass-status-process + .glass-status-process {
   border-top: 1px solid var(--color-separator);
+}
+#glass-status-panel .glass-status-process > div {
+  flex: 1 1 15rem;
+  min-width: 0;
 }
 #glass-status-panel .glass-status-feedback:not(:empty) {
   margin-top: var(--space-sm);
