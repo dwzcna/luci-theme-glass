@@ -4,10 +4,12 @@
         "read": {
             "uci": [ "glass" ],
             "file": {
-                "/www/luci-static/glass/background/*": [ "list", "read" ]
+                "/www/luci-static/glass/background/*": [ "list", "read" ],
+                "/proc/stat": [ "read" ]
             },
             "ubus": {
                 "session": [ "access", "login" ],
+                "file": [ "read" ],
                 "network.interface": [ "dump" ],
                 "network.device": [ "status" ],
                 "glass": [ "wallpapers", "current", "getSource", "nextBatch" ]
