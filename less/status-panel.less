@@ -3,8 +3,8 @@
   box-shadow: var(--glass-shadow-lg), inset 0 1px 0 var(--glass-border);
   position: fixed;
   inset: calc(44px + var(--sidebar-gap) * 2) var(--sidebar-gap) auto;
-  width: min(42rem, calc(100% - var(--sidebar-gap) * 2));
-  max-width: none;
+  width: fit-content;
+  max-width: calc(100% - var(--sidebar-gap) * 2);
   max-height: calc(100dvh - 44px - var(--sidebar-gap) * 3);
   margin: 0 auto;
   padding: var(--space-lg);
@@ -15,6 +15,10 @@
   color-scheme: inherit;
   --status-down: var(--color-primary-hover);
   --status-up: #af52de;
+  /* 1x1 cards are square tiles, 2x1 cards span two columns at the same height.
+     Tiles only shrink when the viewport cannot fit the columns. */
+  --status-columns: 4;
+  --status-tile: ~"min(14rem, (100vw - var(--sidebar-gap) * 2 - var(--space-lg) * 2 - 1px - var(--space-sm) * (var(--status-columns) - 1)) / var(--status-columns))";
 
   &::backdrop {
     background: rgba(0, 0, 0, 0.20);
@@ -62,21 +66,26 @@
 
   .glass-status-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--status-columns), var(--status-tile));
+    grid-auto-rows: var(--status-tile);
     gap: var(--space-sm);
   }
 
   .glass-status-card {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    min-height: 0;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     background-color: color-mix(in srgb, var(--glass-bg) 25%, transparent);
     padding: var(--space-md);
+    overflow: auto;
     overflow-wrap: anywhere;
   }
 
   .glass-status-wide {
-    grid-column: 1 / -1;
+    grid-column: span 2;
   }
 
   .glass-status-muted,
@@ -122,8 +131,9 @@
 
   .glass-status-graph {
     display: block;
+    flex: 1 1 0;
     width: 100%;
-    height: 5rem;
+    min-height: 2rem;
     margin: var(--space-xs) 0;
 
     path {
@@ -236,8 +246,8 @@
   }
 }
 
-@media (max-width: 440px) {
-  #glass-status-panel .glass-status-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 880px) {
+  #glass-status-panel {
+    --status-columns: 2;
   }
 }

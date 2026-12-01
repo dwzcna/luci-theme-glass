@@ -146,8 +146,8 @@ return baseclass.extend({
 				]),
 				section(_('CPU'), '', [ this.cpu, this.load ]),
 				section(_('Available memory'), '', [ this.memory, this.memoryDetail, this.memoryBar ]),
-				section(_('WAN IP addresses'), '', [ this.wan ]),
-				section(_('Wi-Fi status'), '', [ this.wifi ]),
+				section(_('WAN IP addresses'), 'glass-status-wide', [ this.wan ]),
+				section(_('Wi-Fi status'), 'glass-status-wide', [ this.wifi ]),
 				section(_('Associated stations'), 'glass-status-wide', [ this.stations, this.feedback ])
 			])
 		]);
