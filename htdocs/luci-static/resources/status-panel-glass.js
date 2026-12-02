@@ -35,6 +35,70 @@ function placeholder(text) {
 	return E('p', { class: 'glass-status-muted' }, [ text ]);
 }
 
+function singleLine(tag, text) {
+	return E(tag, { class: 'glass-status-ellipsis', title: text }, [ text ]);
+}
+
+// List cards have a fixed height, but their rows vary with font and button size.
+class StatusList {
+	constructor(id) {
+		this.expanded = false;
+		this.rows = E('ul', { id });
+		this.note = placeholder(_('Loading…'));
+		this.toggle = E('button', { type: 'button', class: 'glass-status-more',
+			'aria-controls': id, 'aria-expanded': 'false', click: () => {
+				this.expanded = !this.expanded;
+				this.fit();
+			} });
+		this.toggle.hidden = true;
+		this.node = E('div', { class: 'glass-status-list' }, [ this.note, this.rows, this.toggle ]);
+		new ResizeObserver(() => this.fit()).observe(this.node);
+	}
+
+	setRows(rows, note = '') {
+		this.rows.replaceChildren(...rows);
+		this.note.textContent = note;
+		this.note.hidden = !note;
+		this.fit();
+	}
+
+	fit() {
+		if (!this.node.clientHeight)
+			return;
+
+		const rows = Array.from(this.rows.children);
+		for (const row of rows)
+			row.hidden = false;
+
+		// Measure relative to the unscrolled list, including when it is expanded.
+		const last = this.rows.lastElementChild;
+		const availableBottom = this.node.getBoundingClientRect().bottom + 0.5;
+		const overflow = last && last.getBoundingClientRect().bottom + this.rows.scrollTop > availableBottom;
+		if (!overflow)
+			this.expanded = false;
+
+		this.toggle.hidden = !overflow;
+		this.toggle.setAttribute('aria-expanded', String(this.expanded));
+		this.node.classList.toggle('is-expanded', this.expanded);
+		this.rows.tabIndex = this.expanded ? 0 : -1;
+		if (!overflow)
+			return;
+
+		this.toggle.textContent = _('Show less');
+		if (this.expanded)
+			return;
+
+		this.rows.scrollTop = 0;
+		const limit = this.rows.getBoundingClientRect().bottom + 0.5;
+		const firstHidden = rows.findIndex(row => row.getBoundingClientRect().bottom > limit);
+		if (firstHidden >= 0) {
+			this.toggle.textContent = _('... %d more').format(rows.length - firstHidden);
+			for (const row of rows.slice(firstHidden))
+				row.hidden = true;
+		}
+	}
+}
+
 function svg(name, attrs) {
 	const node = document.createElementNS('http://www.w3.org/2000/svg', name);
 	for (const key of Object.keys(attrs))
@@ -86,7 +150,7 @@ function radioMetric(icon, value, label) {
 	graphic.append(svg('path', { d: radioMetricIcons[icon], fill: 'none', stroke: 'currentColor',
 		'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
 	return E('span', { class: 'glass-status-radio-metric', role: 'img', 'aria-label': label, title: label }, [
-		graphic, value
+		graphic, E('span', { class: 'glass-status-ellipsis' }, [ value ])
 	]);
 }
 
@@ -124,9 +188,9 @@ return baseclass.extend({
 		this.memory = E('strong', { class: 'glass-status-value' });
 		this.memoryDetail = placeholder('');
 		this.memoryBar = E('progress', { max: '100', 'aria-label': _('Available memory') });
-		this.wan = E('div', {}, [ placeholder(_('Loading…')) ]);
-		this.wifi = E('div', {}, [ placeholder(_('Loading…')) ]);
-		this.stations = E('div', {}, [ placeholder(_('Loading…')) ]);
+		this.wan = new StatusList('glass-wan-addresses');
+		this.wifi = new StatusList('glass-wifi-radios');
+		this.stations = new StatusList('glass-associated-stations');
 		this.feedback = E('p', { class: 'glass-status-feedback', role: 'status' });
 		const close = E('button', { type: 'button', class: 'glass-status-close',
 			'aria-label': _('Close'), autofocus: '', click: () => this.dialog.close() }, [ '×' ]);
@@ -144,11 +208,11 @@ return baseclass.extend({
 					E('div', { class: 'glass-status-rates' }, [ this.down, this.up ]),
 					graph, this.trafficDetail
 				]),
-				section(_('CPU'), '', [ this.cpu, this.load ]),
+				section(_('CPU usage'), '', [ this.cpu, this.load ]),
 				section(_('Available memory'), '', [ this.memory, this.memoryDetail, this.memoryBar ]),
-				section(_('WAN IP addresses'), 'glass-status-wide', [ this.wan ]),
-				section(_('Wi-Fi status'), 'glass-status-wide', [ this.wifi ]),
-				section(_('Associated stations'), 'glass-status-wide', [ this.stations, this.feedback ])
+				section(_('WAN IP addresses'), 'glass-status-wide', [ this.wan.node ]),
+				section(_('Wi-Fi status'), 'glass-status-wide', [ this.wifi.node ]),
+				section(_('Associated stations'), 'glass-status-wide', [ this.stations.node, this.feedback ])
 			])
 		]);
 
@@ -272,11 +336,11 @@ return baseclass.extend({
 			const cache = Promise.resolve().then(() => network.flushCache());
 			await Promise.all([ cache.then(() => this.refreshWan()).catch(() => {
 				if (this.dialog.open)
-					this.wan.replaceChildren(placeholder(_('Network information unavailable')));
+					this.wan.setRows([], _('Network information unavailable'));
 			}), cache.then(() => this.refreshWifi()).catch(() => {
 				if (this.dialog.open) {
-					this.wifi.replaceChildren(placeholder(_('Wireless information unavailable')));
-					this.stations.replaceChildren(placeholder(_('Wireless information unavailable')));
+					this.wifi.setRows([], _('Wireless information unavailable'));
+					this.stations.setRows([], _('Wireless information unavailable'));
 				}
 			}) ]);
 		} finally {
@@ -289,21 +353,22 @@ return baseclass.extend({
 		const rows = [];
 		for (const [ version, nets, read ] of [ [ 'IPv4', ipv4, 'getIPAddrs' ], [ 'IPv6', ipv6, 'getIP6Addrs' ] ]) {
 			const netList = nets.length ? nets : [ await network.getNetwork(version === 'IPv4' ? 'wan' : 'wan6') ];
-			const addresses = [];
+			const start = rows.length;
 			for (const net of netList.filter(Boolean)) {
 				for (const address of net[read]())
-					addresses.push(E('li', {}, [
-						E('code', {}, [ address.split('/')[0] ]),
-						E('small', {}, [ net.getName() ])
+					rows.push(E('li', { class: 'glass-status-address' }, [
+						E('strong', {}, [ version ]),
+						singleLine('code', address.split('/')[0]),
+						singleLine('small', net.getName())
 					]));
 			}
-			rows.push(E('div', { class: 'glass-status-addresses' }, [
-				E('strong', {}, [ version ]),
-				addresses.length ? E('ul', {}, addresses) : placeholder(_('No address'))
-			]));
+			if (rows.length === start)
+				rows.push(E('li', { class: 'glass-status-address' }, [
+					E('strong', {}, [ version ]), placeholder(_('No address'))
+				]));
 		}
 		if (this.dialog.open)
-			this.wan.replaceChildren(...rows);
+			this.wan.setRows(rows);
 	},
 
 	async refreshWifi() {
@@ -330,7 +395,7 @@ return baseclass.extend({
 		if (!this.dialog.open)
 			return;
 
-		this.wifi.replaceChildren(...(radios.length ? radios.map(radio => {
+		this.wifi.setRows(radios.map(radio => {
 			const radioName = radio.getName();
 			const networks = nets.filter(net => net.getWifiDeviceName() === radioName);
 			const names = networks.map(net => net.getActiveSSID() || net.getSSID()).filter(Boolean);
@@ -347,19 +412,18 @@ return baseclass.extend({
 					radioMetric('download', download, _('Download') + ': ' + download));
 			}
 
-			return E('div', { class: 'glass-status-radio' }, [
+			return E('li', { class: 'glass-status-radio' }, [
 				E('div', { class: 'glass-status-radio-line' }, [
 					E('div', { class: 'glass-status-radio-name' }, [
 						E('span', { class: 'glass-status-dot' + (isUp ? ' is-up' : ''),
 							role: 'img', 'aria-label': isUp ? _('Running') : _('Not running') }),
-						E('strong', {}, [ radioName ])
+						singleLine('strong', radioName)
 					]),
 					E('small', { class: 'glass-status-radio-metrics' }, metrics)
 				]),
-				names.length ? E('p', { class: 'glass-status-muted glass-status-radio-ssids' },
-					[ [...new Set(names)].join(', ') ]) : null
+				names.length ? singleLine('small', [...new Set(names)].join(', ')) : null
 			]);
-		}) : [ placeholder(_('No wireless radios')) ]));
+		}), radios.length ? '' : _('No wireless radios'));
 
 		const focused = document.activeElement?.dataset.station;
 		const rows = [];
@@ -375,8 +439,8 @@ return baseclass.extend({
 					close.disabled = this.pending.has(key);
 				rows.push(E('li', { class: 'glass-status-station' }, [
 					E('div', {}, [
-						E('strong', {}, [ name || peer.mac ]),
-						placeholder([ name ? peer.mac : null, ssid,
+						singleLine('strong', name || peer.mac),
+						singleLine('small', [ name ? peer.mac : null, ssid,
 							Number.isFinite(peer.signal) ? peer.signal + ' dBm' : null
 						].filter(Boolean).join(' · '))
 					]),
@@ -386,15 +450,13 @@ return baseclass.extend({
 		}
 
 		const unavailable = groups.some(({ peers }) => peers === null);
-		this.stations.replaceChildren(
-			...(rows.length ? [ E('ul', { class: 'glass-status-stations' }, rows) ] : []),
-			...(unavailable ? [ placeholder(_('Some station information is unavailable')) ]
-				: !rows.length ? [ placeholder(_('No associated stations')) ] : [])
-		);
+		this.stations.setRows(rows, unavailable ? _('Some station information is unavailable')
+			: !rows.length ? _('No associated stations') : '');
 		if (focused) {
-			const buttons = this.stations.querySelectorAll('[data-station]');
+			const buttons = this.stations.rows.querySelectorAll('li:not([hidden]) [data-station]');
 			const button = Array.from(buttons).find(el => el.dataset.station === focused && !el.disabled);
-			(button || this.dialog.querySelector('.glass-status-close')).focus({ preventScroll: true });
+			const fallback = this.stations.toggle.hidden ? this.dialog.querySelector('.glass-status-close') : this.stations.toggle;
+			(button || fallback).focus({ preventScroll: true });
 		}
 	},
 
@@ -414,7 +476,7 @@ return baseclass.extend({
 			this.feedback.textContent = _('Could not disconnect %s').format(mac);
 		} finally {
 			this.pending.delete(key);
-			const current = Array.from(this.stations.querySelectorAll('[data-station]'))
+			const current = Array.from(this.stations.rows.querySelectorAll('[data-station]'))
 				.find(el => el.dataset.station === key);
 			if (current)
 				current.disabled = false;

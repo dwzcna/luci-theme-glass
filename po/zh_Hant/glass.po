@@ -375,6 +375,19 @@ msgid "Not running"
 msgstr "未運作"
 
 #: htdocs/luci-static/resources/status-panel-glass.js
+#: htdocs/luci-static/resources/status-glass.js
+msgid "CPU usage"
+msgstr "CPU 使用率"
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "... %d more"
+msgstr "...還有 %d 個項目"
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Show less"
+msgstr "收合"
+
+#: htdocs/luci-static/resources/status-panel-glass.js
 msgid "Client count unavailable"
 msgstr "連線數未知"
 

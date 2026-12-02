@@ -90,7 +90,7 @@ return baseclass.extend({
 			this.container.addEventListener('click', L.bind(this.openPanel, this));
 		}
 
-		this.cpuEl = this.createIndicator('cpu', 'CPU Load');
+		this.cpuEl = this.createIndicator('cpu', _('CPU usage'));
 		this.ramPercent = this.container.getAttribute('data-ram-percent') !== '0';
 		this.ramEl = this.createIndicator('ram', 'Memory Usage');
 		this.uptimeEl = this.createIndicator('uptime', 'Uptime');
@@ -251,7 +251,7 @@ return baseclass.extend({
 
 				self.cpuEl.querySelector('.indicator-value').textContent = pctStr;
 				try { sessionStorage.setItem('glass-status-cpu', pctStr); } catch(e) {}
-				self.cpuEl.title = 'CPU: ' + pctStr + ' (load ' + load1.toFixed(2) +
+				self.cpuEl.title = _('CPU usage') + ': ' + pctStr + ' (load ' + load1.toFixed(2) +
 					' / ' + load5 + ' / ' + load15 + ' on ' + self.numCores +
 					(self.numCores === 1 ? ' core)' : ' cores)');
 

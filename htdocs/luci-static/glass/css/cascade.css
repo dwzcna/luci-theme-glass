@@ -2734,6 +2734,33 @@ progress::-moz-progress-bar {
 #glass-status-panel .glass-status-wide {
   grid-column: span 2;
 }
+#glass-status-panel .glass-status-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+#glass-status-panel .glass-status-list > ul {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+#glass-status-panel .glass-status-list.is-expanded > ul {
+  overflow-y: auto;
+}
+#glass-status-panel .glass-status-list [hidden] {
+  display: none;
+}
+#glass-status-panel .glass-status-more {
+  align-self: flex-start;
+  flex: none;
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
 #glass-status-panel .glass-status-muted,
 #glass-status-panel small {
   color: var(--color-text-secondary);
@@ -2785,32 +2812,39 @@ progress::-moz-progress-bar {
   color: var(--color-separator);
   stroke-width: 1;
 }
+#glass-status-panel .glass-status-ellipsis {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 #glass-status-panel .glass-status-radio-line {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(calc(6ch + 0.5rem + var(--space-sm)), 1fr) minmax(0, max-content);
   align-items: baseline;
-  gap: 0 var(--space-sm);
+  gap: var(--space-sm);
 }
 #glass-status-panel .glass-status-radio-name {
   display: flex;
-  flex: none;
+  min-width: 0;
   align-items: baseline;
   gap: var(--space-sm);
   white-space: nowrap;
 }
-#glass-status-panel .glass-status-radio-ssids {
+#glass-status-panel .glass-status-radio > small {
   margin-inline-start: calc(0.5rem + var(--space-sm));
 }
 #glass-status-panel .glass-status-radio-metrics {
   display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-xs);
-  margin-inline-start: auto;
+  min-width: 0;
   font-variant-numeric: tabular-nums;
 }
 #glass-status-panel .glass-status-radio-metric {
   display: inline-flex;
+  min-width: 0;
   align-items: center;
   gap: 0.2em;
   white-space: nowrap;
@@ -2821,6 +2855,7 @@ progress::-moz-progress-bar {
 }
 #glass-status-panel .glass-status-radio-metric svg {
   display: block;
+  flex: none;
   width: 1em;
   height: 1em;
 }
@@ -2833,20 +2868,30 @@ progress::-moz-progress-bar {
 #glass-status-panel .glass-status-dot.is-up {
   background: var(--color-success);
 }
-#glass-status-panel .glass-status-addresses + .glass-status-addresses,
 #glass-status-panel .glass-status-radio + .glass-status-radio {
   margin-top: var(--space-sm);
 }
-#glass-status-panel .glass-status-addresses small {
-  margin-inline-start: var(--space-sm);
+#glass-status-panel .glass-status-address {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+#glass-status-panel .glass-status-address small {
+  max-width: 35%;
 }
 #glass-status-panel .glass-status-station {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
   padding: var(--space-sm) 0;
+}
+#glass-status-panel .glass-status-station > div {
+  min-width: 0;
+}
+#glass-status-panel .glass-status-station button {
+  flex: none;
+  white-space: nowrap;
 }
 #glass-status-panel .glass-status-station + .glass-status-station {
   border-top: 1px solid var(--color-separator);

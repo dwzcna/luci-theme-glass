@@ -464,6 +464,19 @@ msgid "Not running"
 msgstr ""
 
 #: htdocs/luci-static/resources/status-panel-glass.js
+#: htdocs/luci-static/resources/status-glass.js
+msgid "CPU usage"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "... %d more"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
+msgid "Show less"
+msgstr ""
+
+#: htdocs/luci-static/resources/status-panel-glass.js
 msgid "Client count unavailable"
 msgstr ""
 
