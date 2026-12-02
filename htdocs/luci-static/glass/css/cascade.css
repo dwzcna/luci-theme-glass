@@ -2793,8 +2793,10 @@ progress::-moz-progress-bar {
 }
 #glass-status-panel .glass-status-radio-name {
   display: flex;
+  flex: none;
   align-items: baseline;
   gap: var(--space-sm);
+  white-space: nowrap;
 }
 #glass-status-panel .glass-status-radio-ssids {
   margin-inline-start: calc(0.5rem + var(--space-sm));
